@@ -1,34 +1,24 @@
-# Portfolio Website
+# Santanu Jha — Portfolio
 
-Welcome to my personal portfolio website! This site is a showcase of my projects, skills, and experience as a BI/Analyst. It was built using only HTML and CSS, focusing on clean design and user-friendly navigation.
+A static ticket-board portfolio of problems closed across tracking, data pipelines, lead routing, and production handovers.
 
-## About
+## Stack
 
-This portfolio website is designed to present my professional background, projects, and contact information in a visually appealing and easily navigable way. It serves as both an online resume and a platform for showcasing the work I am most proud of.
+- Plain semantic HTML (`index.html`)
+- Plain CSS (`css/style.css`) with self-hosted `.woff2` fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`) in `fonts/`
+- Optional progressive-enhancement JS (`js/main.js`) for the scroll stamp pop (respects `prefers-reduced-motion`)
+- Deployable directly on GitHub Pages with zero build step
 
-## Features
+## Local preview
 
-- **Responsive Design:** The site is fully responsive, ensuring it looks great on both desktop and mobile devices.
-- **Project Showcase:** A dedicated section for displaying my key projects, with descriptions and links to the respective repositories or live demos.
-- **Skills Overview:** A comprehensive list of my technical skills, including proficiency levels.
-- **Downloadable Resume:** A link to download my resume in PDF format.
+```bash
+python3 -m http.server 8080
+```
 
-## Technologies Used
+Then open `http://localhost:8080/`.
 
-- **HTML5:** Structure and content of the website.
-- **CSS3:** Styling and layout, including flexbox and grid for responsive design.
+## Placeholders to fill before merging
 
-## Getting Started
-
-### Prerequisites
-
-To view or edit the code for this portfolio, you will need:
-
-- A code editor like [VS Code](https://code.visualstudio.com/) or [Sublime Text](https://www.sublimetext.com/).
-- A web browser like [Google Chrome](https://www.google.com/chrome/) or [Mozilla Firefox](https://www.mozilla.org/firefox/).
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/portfolio-website.git
+- `[YOUR EMAIL]` (`mailto:` button in `#contact`)
+- `[LINKEDIN URL]` (LinkedIn link in `#contact`)
+- `[RESUME PDF]` (resume PDF link in `#contact`)
