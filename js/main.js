@@ -1,378 +1,357 @@
-/* ===================================================================
- * Augustine 1.0.0 - Main JS
- *
- *
- * ------------------------------------------------------------------- */
+(() => {
+  const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-(function(html) {
+  // 1. Direct Email Ticket Form via FormSubmit AJAX
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!form || form.id !== 'ticket-form') return;
 
-    'use strict';
+    event.preventDefault();
+    const statusEl = document.getElementById('form-status');
+    const data = new FormData(form);
+    if (String(data.get('_honey') || '').trim() !== '') return;
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) {
+      statusEl.className = 'mono form-status';
+      statusEl.textContent = 'Sending ticket...';
+    }
 
-    /* animations
-    * -------------------------------------------------- */
-    const tl = anime.timeline( {
-        easing: 'easeInOutCubic',
-        duration: 800,
-        autoplay: false
-    })
-    .add({
-        targets: '#loader',
-        opacity: 0,
-        duration: 1000,
-        begin: function(anim) {
-            window.scrollTo(0, 0);
+    try {
+      const res = await fetch(form.dataset.ajaxAction || form.getAttribute('action'), {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+
+      const payload = await res.json().catch(() => ({}));
+      const ok = res.ok && payload.success !== 'false' && payload.success !== false;
+
+      if (ok) {
+        form.reset();
+        if (statusEl) {
+          statusEl.className = 'mono form-status is-ok';
+          statusEl.textContent = 'Ticket sent to jhasantanu9@gmail.com. I will reply soon.';
         }
-    })
-    .add({
-        targets: '#preloader',
-        opacity: 0,
-        complete: function(anim) {
-            document.querySelector("#preloader").style.visibility = "hidden";
-            document.querySelector("#preloader").style.display = "none";
+      } else if (statusEl) {
+        const msg = String(payload.message || '');
+        statusEl.className = 'mono form-status is-err';
+        if (/activat/i.test(msg)) {
+          statusEl.textContent = 'Form awaiting 1-click inbox activation on jhasantanu9@gmail.com — check email or message directly.';
+        } else {
+          statusEl.textContent = msg || 'Could not deliver right now — please email jhasantanu9@gmail.com directly.';
         }
-    })
-    .add({
-        targets: '.s-header',
-        translateY: [-100, 0],
-        opacity: [0, 1]
-    }, '-=200')
-    .add({
-        targets: '.s-intro__bg',
-        opacity: [0, 1],
-        duration: 1000,
-    })
-    .add({
-        targets: ['.animate-on-load'],
-        translateY: [100, 0],
-        opacity: [0, 1],
-        delay: anime.stagger(400)
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.className = 'mono form-status is-err';
+        statusEl.textContent = 'Network error — please email jhasantanu9@gmail.com directly.';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  // 2. Closed Tickets Interactive Spotlight Board inside #fixed
+  const tickets = [
+    {
+      num: 'TICKET #01',
+      problem: 'Nobody knew where agents quit.',
+      fix: 'Built an 8-step registration funnel with UUID tracking across email verification, KYC, and license validation. Found a 60%+ drop-off at KYC.'
+    },
+    {
+      num: 'TICKET #02',
+      problem: 'Every team named events differently.',
+      fix: 'Set up one shared taxonomy of 100+ events across Consumer Web, Consumer App, Agent Web, and Agent App covering 6 core workflows.'
+    },
+    {
+      num: 'TICKET #03',
+      problem: 'Tracking data had holes and test noise.',
+      fix: 'Built a Python pipeline on the Mixpanel Import API that recovered 2,351 historical events, split QA from production data, and tracked UTMs across 6 channels.'
+    },
+    {
+      num: 'TICKET #04',
+      problem: 'Sales data lived in four places.',
+      fix: 'Built an AWS-hosted Python ETL pulling 400K+ POS records from 4 restaurant locations via FTP, merging dimensions so DOMO dashboards ran 2x faster.'
+    },
+    {
+      num: 'TICKET #05',
+      problem: 'Leads were slipping through.',
+      fix: 'Set up Redis round-robin assignment for 30–100+ leads a day with zero loss, a cap of 5 per loan officer, and automatic connection requests.'
+    },
+    {
+      num: 'TICKET #06',
+      problem: 'AI vision cameras on a noisy factory floor.',
+      fix: 'Commissioned the systems on-site: handled installation, tuned camera ROI and exposure in trials, then trained operators and managers for handover.'
+    },
+    {
+      num: 'TICKET #07',
+      problem: 'Visitors had no instant answers on the site.',
+      fix: 'Deployed a company-website chatbot on a VPS using Docker and cron-scheduled content extraction, built with Claude Code.'
+    },
+    {
+      num: 'TICKET #08',
+      problem: 'Listing counts did not match across databases.',
+      fix: 'Traced mismatches across MySQL, OpenSearch, API, and JSON feeds (1.4M+ records) to faulty regex category filters; extended 15-min MLS + Redis pipelines.'
+    }
+  ];
+
+  let currentIdx = 0;
+  let stageIdx = 2;
+
+  function renderTicket(idx) {
+    const numEl = document.getElementById('hb-num');
+    const bodyEl = document.getElementById('hb-body');
+    const problemEl = document.getElementById('hb-problem');
+    const fixEl = document.getElementById('hb-fix');
+    const pills = document.querySelectorAll('.ticket-pill');
+    if (!numEl || !problemEl || !fixEl || !bodyEl) return;
+
+    const safeIdx = ((idx % tickets.length) + tickets.length) % tickets.length;
+    const item = tickets[safeIdx];
+
+    pills.forEach((p, i) => {
+      const active = i === safeIdx;
+      p.classList.toggle('is-current', active);
+      p.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
+    if (!isReducedMotion()) {
+      bodyEl.classList.add('is-switching');
+      setTimeout(() => {
+        numEl.textContent = item.num;
+        problemEl.textContent = item.problem;
+        fixEl.textContent = item.fix;
+        bodyEl.classList.remove('is-switching');
+      }, 170);
+    } else {
+      numEl.textContent = item.num;
+      problemEl.textContent = item.problem;
+      fixEl.textContent = item.fix;
+    }
+  }
 
+  function highlightStage(s) {
+    const stepEls = document.querySelectorAll('.pipeline-step');
+    stepEls.forEach((el, i) => {
+      el.classList.toggle('is-active', i === s && s < 2);
+      el.classList.toggle('is-done', i === 2 && s === 2);
+    });
+  }
 
-   /* preloader
-    * -------------------------------------------------- */
-    const ssPreloader = function() {
+  document.addEventListener('click', (event) => {
+    const el = event.target instanceof Element ? event.target : null;
+    if (!el) return;
 
-        const preloader = document.querySelector('#preloader');
-        if (!preloader) return;
+    const pill = el.closest('.ticket-pill[data-ticket]');
+    if (pill) {
+      const idx = Number(pill.getAttribute('data-ticket'));
+      if (!Number.isNaN(idx)) {
+        currentIdx = idx;
+        stageIdx = 2;
+        highlightStage(stageIdx);
+        renderTicket(currentIdx);
+      }
+      return;
+    }
 
-        html.classList.add('ss-preload');
-        
-        window.addEventListener('load', function() {
-            html.classList.remove('ss-preload');
-            html.classList.add('ss-loaded');
-            tl.play();
-        });
+    const navBtn = el.closest('#hb-prev, #hb-next');
+    if (navBtn) {
+      currentIdx = navBtn.id === 'hb-prev'
+        ? (currentIdx - 1 + tickets.length) % tickets.length
+        : (currentIdx + 1) % tickets.length;
+      stageIdx = 2;
+      highlightStage(stageIdx);
+      renderTicket(currentIdx);
+    }
+  });
 
-    }; // end ssPreloader
+  // 3. Scroll Reveal, Stamp Pop & Background Cycling (activated on scroll or idle)
+  let initialized = false;
+  let phaseTimer = null;
+  let boardTimer = null;
 
+  function startCycles() {
+    if (initialized) return;
+    initialized = true;
+    if (isReducedMotion()) return;
 
+    const phaseEls = document.querySelectorAll('.workbench-phase');
+    let phaseIdx = 0;
+    if (phaseEls.length) {
+      phaseTimer = window.setInterval(() => {
+        if (document.hidden) return;
+        phaseIdx = (phaseIdx + 1) % phaseEls.length;
+        phaseEls.forEach((el, i) => el.classList.toggle('is-active', i === phaseIdx));
+      }, 2200);
+    }
 
-   /* mobile menu
-    * ---------------------------------------------------- */ 
-    const ssMobileMenu = function() {
+    const board = document.getElementById('ticket-spotlight');
+    if (board) {
+      let paused = false;
+      board.addEventListener('mouseenter', () => { paused = true; });
+      board.addEventListener('mouseleave', () => { paused = false; });
+      board.addEventListener('focusin', () => { paused = true; });
+      board.addEventListener('focusout', () => { paused = false; });
 
-        const toggleButton = document.querySelector('.s-header__menu-toggle');
-        const mainNavWrap = document.querySelector('.s-header__nav-wrap');
-        const siteBody = document.querySelector('body');
-
-        if (!(toggleButton && mainNavWrap)) return;
-
-        toggleButton.addEventListener('click', function(e) {
-            e.preventDefault();
-            toggleButton.classList.toggle('is-clicked');
-            siteBody.classList.toggle('menu-is-open');
-        });
-
-        mainNavWrap.querySelectorAll('.s-header__nav a').forEach(function(link) {
-
-            link.addEventListener("click", function(e) {
-
-                // at 900px and below
-                if (window.matchMedia('(max-width: 900px)').matches) {
-                    toggleButton.classList.toggle('is-clicked');
-                    siteBody.classList.toggle('menu-is-open');
-                }
-            });
-        });
-
-        window.addEventListener('resize', function() {
-
-            // above 900px
-            if (window.matchMedia('(min-width: 901px)').matches) {
-                if (siteBody.classList.contains('menu-is-open')) siteBody.classList.remove('menu-is-open');
-                if (toggleButton.classList.contains('is-clicked')) toggleButton.classList.remove('is-clicked');
-            }
-        });
-
-    }; // end ssMobileMenu
-
-
-
-   /* sticky header
-    * ------------------------------------------------------ */
-    const ssStickyHeader = function() {
-
-        const hdr = document.querySelector('.s-header');
-        if (!hdr) return;
-
-        // const triggerHeight = window.pageYOffset + hdr.getBoundingClientRect().top;
-        const triggerHeight = 1;
-
-        window.addEventListener('scroll', function () {
-
-            let loc = window.scrollY;
-
-            if (loc > triggerHeight) {
-                hdr.classList.add('sticky');
-            } else {
-                hdr.classList.remove('sticky');
-            }
-
-        });
-
-    }; // end ssStickyHeader
-
-
-
-   /* photoswipe
-    * ----------------------------------------------------- */
-    const ssPhotoswipe = function() {
-
-        const items = [];
-        const pswp = document.querySelectorAll('.pswp')[0];
-        const folioItems = document.querySelectorAll('.folio-item');
-
-        if (!(pswp && folioItems)) return;
-
-        folioItems.forEach(function(folioItem) {
-
-            let folio = folioItem;
-            let thumbLink = folio.querySelector('.folio-item__thumb-link');
-            let title = folio.querySelector('.folio-item__title');
-            let caption = folio.querySelector('.folio-item__caption');
-            let titleText = '<h4>' + title.innerHTML + '</h4>';
-            let captionText = caption.innerHTML;
-            let href = thumbLink.getAttribute('href');
-            let size = thumbLink.dataset.size.split('x'); 
-            let width  = size[0];
-            let height = size[1];
-
-            let item = {
-                src  : href,
-                w    : width,
-                h    : height
-            }
-
-            if (caption) {
-                item.title = titleText.trim() + captionText.trim();
-            }
-
-            items.push(item);
-
-        });
-
-        // bind click event
-        folioItems.forEach(function(folioItem, i) {
-
-            let thumbLink = folioItem.querySelector('.folio-item__thumb-link');
-
-            thumbLink.addEventListener('click', function(e) {
-
-                e.preventDefault();
-
-                let options = {
-                    index: i,
-                    showHideOpacity: true
-                }
-
-                // initialize PhotoSwipe
-                let lightBox = new PhotoSwipe(pswp, PhotoSwipeUI_Default, items, options);
-                lightBox.init();
-            });
-
-        });
-
-    };  // end ssPhotoSwipe
-
-
-
-   /* animate elements if in viewport
-    * ------------------------------------------------------ */
-    const ssAnimateOnScroll = function() {
-
-        const blocks = document.querySelectorAll('[data-animate-block]');
-
-        window.addEventListener('scroll', animateOnScroll);
-
-        function animateOnScroll() {
-
-            let scrollY = window.pageYOffset;
-
-            blocks.forEach(function(current) {
-
-                const viewportHeight = window.innerHeight;
-                const triggerTop = (current.offsetTop + (viewportHeight * .1)) - viewportHeight;
-                const blockHeight = current.offsetHeight;
-                const blockSpace = triggerTop + blockHeight;
-                const inView = scrollY > triggerTop && scrollY <= blockSpace;
-                const isAnimated = current.classList.contains('ss-animated');
-
-                if (inView && (!isAnimated)) {
-
-                    anime({
-                        targets: current.querySelectorAll('[data-animate-el]'),
-                        opacity: [0, 1],
-                        translateY: [100, 0],
-                        delay: anime.stagger(200, {start: 200}),
-                        duration: 600,
-                        easing: 'easeInOutCubic',
-                        begin: function(anim) {
-                            current.classList.add('ss-animated');
-                        }
-                    });
-                }
-            });
+      boardTimer = window.setInterval(() => {
+        if (paused || document.hidden) return;
+        stageIdx = (stageIdx + 1) % 3;
+        highlightStage(stageIdx);
+        if (stageIdx === 0) {
+          currentIdx = (currentIdx + 1) % tickets.length;
+          renderTicket(currentIdx);
         }
+      }, 1700);
+    }
+  }
 
-    }; // end ssAnimateOnScroll
+  let revealsInitialized = false;
+  function initScrollAnimations() {
+    if (revealsInitialized) return;
+    revealsInitialized = true;
+    startCycles();
+    if (isReducedMotion() || !('IntersectionObserver' in window)) return;
 
+    const revealTargets = [...document.querySelectorAll('[data-reveal]')];
+    const stamps = [...document.querySelectorAll('.stamp')];
 
-
-   /* swiper
-    * ------------------------------------------------------ */ 
-    const ssSwiper = function() {
-
-        const mySwiper = new Swiper('.swiper', {
-
-            slidesPerView: 1,
-            effect: 'slide',
-            spaceBetween: 160,
-            centeredSlides: true,
-            speed: 1000,
-            navigation: {
-                nextEl: ".testimonial-slider__next",
-                prevEl: ".testimonial-slider__prev",
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            }
-
-        });
-
-    }; // end ssSwiper
-
-
-
-   /* alert boxes
-    * ------------------------------------------------------ */
-    const ssAlertBoxes = function() {
-
-        const boxes = document.querySelectorAll('.alert-box');
-  
-        boxes.forEach(function(box){
-
-            box.addEventListener('click', function(e) {
-                if (e.target.matches('.alert-box__close')) {
-                    e.stopPropagation();
-                    e.target.parentElement.classList.add('hideit');
-
-                    setTimeout(function(){
-                        box.style.display = 'none';
-                    }, 500)
-                }
-            });
-        })
-
-    }; // end ssAlertBoxes
-
-
-
-    /* back to top
-    * ------------------------------------------------------ */
-    const ssBackToTop = function() {
-
-        const pxShow = 900;
-        const goTopButton = document.querySelector(".ss-go-top");
-
-        if (!goTopButton) return;
-
-        // Show or hide the button
-        if (window.scrollY >= pxShow) goTopButton.classList.add("link-is-visible");
-
-        window.addEventListener('scroll', function() {
-            if (window.scrollY >= pxShow) {
-                if(!goTopButton.classList.contains('link-is-visible')) goTopButton.classList.add("link-is-visible")
-            } else {
-                goTopButton.classList.remove("link-is-visible")
-            }
-        });
-
-    }; // end ssBackToTop
-
-
-
-   /* smoothscroll
-    * ------------------------------------------------------ */
-    const ssMoveTo = function(){
-
-        const easeFunctions = {
-            easeInQuad: function (t, b, c, d) {
-                t /= d;
-                return c * t * t + b;
-            },
-            easeOutQuad: function (t, b, c, d) {
-                t /= d;
-                return -c * t* (t - 2) + b;
-            },
-            easeInOutQuad: function (t, b, c, d) {
-                t /= d/2;
-                if (t < 1) return c/2*t*t + b;
-                t--;
-                return -c/2 * (t*(t-2) - 1) + b;
-            },
-            easeInOutCubic: function (t, b, c, d) {
-                t /= d/2;
-                if (t < 1) return c/2*t*t*t + b;
-                t -= 2;
-                return c/2*(t*t*t + 2) + b;
-            }
+    const revealAboveAndInView = () => {
+      for (const el of revealTargets) {
+        if (el.classList.contains('is-revealed')) continue;
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.98) {
+          el.classList.add('is-revealed');
         }
+      }
+    };
 
-        const triggers = document.querySelectorAll('.smoothscroll');
-        
-        const moveTo = new MoveTo({
-            tolerance: 0,
-            duration: 1200,
-            easing: 'easeInOutCubic',
-            container: window
-        }, easeFunctions);
+    const pendingReveals = revealTargets.filter((el) => {
+      return el.getBoundingClientRect().top > window.innerHeight * 0.96;
+    });
 
-        triggers.forEach(function(trigger) {
-            moveTo.registerTrigger(trigger);
-        });
+    if (pendingReveals.length) {
+      document.documentElement.classList.add('reveal-ready');
+      revealAboveAndInView();
 
-    }; // end ssMoveTo
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          let hit = false;
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revealObserver.unobserve(entry.target);
+              hit = true;
+            }
+          }
+          if (hit) revealAboveAndInView();
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
+      );
 
+      for (const el of pendingReveals) {
+        revealObserver.observe(el);
+      }
 
+      window.addEventListener('scroll', revealAboveAndInView, { passive: true });
+    }
 
-   /* initialize
-    * ------------------------------------------------------ */
-    (function ssInit() {
+    if (stamps.length) {
+      const stampObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-pop');
+              stampObserver.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.3 }
+      );
 
-        ssPreloader();
-        ssMobileMenu();
-        ssStickyHeader();
-        ssPhotoswipe();
-        ssAnimateOnScroll();
-        ssSwiper();
-        ssAlertBoxes();
-        ssBackToTop();
-        ssMoveTo();
+      for (const stamp of stamps) {
+        stampObserver.observe(stamp);
+      }
+    }
+  }
 
-    })();
+  if (window.scrollY > 0) {
+    initScrollAnimations();
+  } else {
+    window.addEventListener('scroll', initScrollAnimations, { passive: true, once: true });
+    window.addEventListener('load', () => setTimeout(startCycles, 4500), { once: true });
+  }
 
-})(document.documentElement);
+  // 4. Section-by-section wheel stepper (works at all widths; allows free scroll inside tall sections)
+  let snapCooldownUntil = 0;
+  function animateSectionEntrance(section) {
+    if (!section || isReducedMotion()) return;
+    section.classList.remove('is-entering');
+    void section.offsetWidth;
+    section.classList.add('is-entering');
+    section.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      if (isReducedMotion()) return;
+      if (event.ctrlKey || Math.abs(event.deltaY) < 8) return;
+      const targetEl = event.target instanceof Element ? event.target : null;
+      if (targetEl && targetEl.closest('textarea')) return;
+
+      const now = Date.now();
+      if (now < snapCooldownUntil) {
+        event.preventDefault();
+        return;
+      }
+
+      const sections = [...document.querySelectorAll('.snap-section')];
+      if (!sections.length) return;
+
+      const vh = window.innerHeight;
+      const dir = event.deltaY > 0 ? 1 : -1;
+
+      let activeIdx = 0;
+      for (let i = 0; i < sections.length; i++) {
+        const r = sections[i].getBoundingClientRect();
+        if (r.top <= vh * 0.45 && r.bottom >= vh * 0.2) {
+          activeIdx = i;
+        }
+      }
+
+      const activeRect = sections[activeIdx].getBoundingClientRect();
+
+      // If current section extends past the viewport in the scroll direction, let it scroll freely inside
+      if (dir > 0 && activeRect.bottom > vh + 18) return;
+      if (dir < 0 && activeRect.top < -18) return;
+
+      const nextIdx = activeIdx + dir;
+      if (nextIdx < 0 || nextIdx >= sections.length) return;
+
+      event.preventDefault();
+      snapCooldownUntil = now + 700;
+      initScrollAnimations();
+
+      const nextSection = sections[nextIdx];
+      let targetTop;
+      if (nextIdx === 0) {
+        targetTop = 0;
+      } else if (dir < 0 && nextSection.offsetHeight > vh) {
+        // When scrolling UP into a tall section, land at its bottom so you scroll upward through it naturally
+        targetTop = nextSection.getBoundingClientRect().bottom + window.scrollY - vh + 12;
+      } else {
+        targetTop = nextSection.getBoundingClientRect().top + window.scrollY - 12;
+      }
+
+      animateSectionEntrance(nextSection);
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    },
+    { passive: false }
+  );
+
+  window.addEventListener('beforeunload', () => {
+    if (phaseTimer) clearInterval(phaseTimer);
+    if (boardTimer) clearInterval(boardTimer);
+  });
+})();
