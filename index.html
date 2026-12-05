@@ -110,30 +110,33 @@
             </a>
           </div>
 
-          <aside id="hero-board" class="hero-board" aria-label="Live ticket board preview">
-            <div class="hero-board-head">
-              <span id="hb-num" class="mono">TICKET #01</span>
-              <span class="mono hero-board-status">
+          <aside class="hero-workbench" aria-label="How every problem gets handled">
+            <div class="workbench-head">
+              <span class="mono">WORKBENCH</span>
+              <span class="mono workbench-status">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span>LIVE QUEUE</span>
+                <span>SCRATCH TO END</span>
               </span>
             </div>
 
-            <div class="pipeline-steps" aria-hidden="true">
-              <div class="mono pipeline-step">01. BROKEN</div>
-              <div class="mono pipeline-step">02. TRACED</div>
-              <div class="mono pipeline-step is-done">03. FIXED</div>
+            <div class="workbench-phases">
+              <div class="workbench-phase is-active">
+                <span><strong>1. Find what's stuck</strong> — data, funnel, pipeline, or floor</span>
+                <span class="mono workbench-phase-tag">TRACE</span>
+              </div>
+              <div class="workbench-phase">
+                <span><strong>2. Build the real fix</strong> — code, ETL, automation, or tooling</span>
+                <span class="mono workbench-phase-tag">FIX</span>
+              </div>
+              <div class="workbench-phase">
+                <span><strong>3. Hand it over clean</strong> — tested, documented, running</span>
+                <span class="mono workbench-phase-tag">CLOSE</span>
+              </div>
             </div>
 
-            <div id="hb-body" class="hero-board-body" aria-live="polite">
-              <div id="hb-metric" class="hero-board-metric">60%+ drop-off found at KYC</div>
-              <div id="hb-detail" class="hero-board-detail">8-step UUID agent registration funnel across email, KYC, and license validation.</div>
-            </div>
+            <p class="workbench-note">Whatever a business problem asks for — Python, SQL, Mixpanel, AWS, Redis, Grafana, Docker, n8n, or Claude Code.</p>
 
-            <div class="hero-board-foot">
-              <span class="mono">7 CLOSED TICKETS · 0 FLUFF</span>
-              <button id="hb-next" type="button" class="mono board-next-btn">Next ticket →</button>
-            </div>
+            <div class="mono workbench-foot">OPEN FOR FULL PROBLEMS · BENGALURU OR REMOTE</div>
           </aside>
         </div>
       </section>
@@ -141,6 +144,35 @@
       <section id="fixed" class="tickets-section" aria-labelledby="fixed-heading">
         <div class="mono section-eyebrow">THE TICKET BOARD</div>
         <h2 id="fixed-heading" class="section-title">Closed tickets</h2>
+
+        <div id="ticket-spotlight" class="ticket-spotlight" aria-label="Interactive closed tickets board">
+          <div class="hero-board-head">
+            <span id="hb-num" class="mono">TICKET #01</span>
+            <span class="mono hero-board-status">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>FIXED</span>
+            </span>
+          </div>
+
+          <div class="pipeline-steps" aria-hidden="true">
+            <div class="mono pipeline-step">01. BROKEN</div>
+            <div class="mono pipeline-step">02. TRACED</div>
+            <div class="mono pipeline-step is-done">03. FIXED</div>
+          </div>
+
+          <div id="hb-body" class="hero-board-body" aria-live="polite">
+            <div id="hb-metric" class="hero-board-metric">60%+ drop-off found at KYC</div>
+            <div id="hb-detail" class="hero-board-detail">8-step UUID agent registration funnel across email verification, KYC, and license validation.</div>
+          </div>
+
+          <div class="hero-board-foot">
+            <span class="mono">CLOSED TICKETS · AND MANY MORE</span>
+            <div class="board-controls">
+              <button id="hb-prev" type="button" class="mono board-next-btn">← Prev</button>
+              <button id="hb-next" type="button" class="mono board-next-btn is-primary">Next ticket →</button>
+            </div>
+          </div>
+        </div>
 
         <div class="tickets-grid">
           <article class="ticket-card rot-a" data-reveal>
@@ -233,6 +265,8 @@
             </div>
           </article>
         </div>
+
+        <p class="mono tickets-more" data-reveal>AND MANY MORE CLOSED — MLS &amp; REDIS FEEDS, GRAFANA P95/P99 ALERTS, N8N WORKFLOWS, AND DOCKER VPS BOTS.</p>
       </section>
 
       <section id="story" class="story-section" aria-labelledby="story-heading">
@@ -452,16 +486,6 @@
               <a class="btn btn-box" href="https://medium.com/@jhasantanu9" target="_blank" rel="noopener noreferrer">Medium ↗</a>
               <a class="btn btn-box" href="https://santanujha.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio v1 ↗</a>
             </div>
-
-            <p class="mono contact-strip">
-              <a href="mailto:jhasantanu9@gmail.com">jhasantanu9@gmail.com</a>
-              <span class="contact-sep" aria-hidden="true">⋄</span>
-              <a href="https://www.linkedin.com/in/santanu-jha-845510292/" target="_blank" rel="noopener noreferrer">linkedin.com/in/santanu-jha-845510292</a>
-              <span class="contact-sep" aria-hidden="true">⋄</span>
-              <a href="https://github.com/jhasantanu9" target="_blank" rel="noopener noreferrer">github.com/jhasantanu9</a>
-              <span class="contact-sep" aria-hidden="true">⋄</span>
-              <a href="https://santanujha.netlify.app/" target="_blank" rel="noopener noreferrer">santanujha.netlify.app</a>
-            </p>
           </div>
 
           <div class="ticket-form-card">
@@ -470,8 +494,10 @@
               <span class="mono ticket-tag">OPEN</span>
             </div>
 
-            <form id="ticket-form" class="ticket-form" action="https://formspree.io/f/[YOUR FORMSPREE ID]" method="POST" data-mailto="jhasantanu9@gmail.com">
-              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only-field" aria-hidden="true">
+            <form id="ticket-form" class="ticket-form" action="https://formsubmit.co/jhasantanu9@gmail.com" data-ajax-action="https://formsubmit.co/ajax/jhasantanu9@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New portfolio ticket">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-only-field" aria-hidden="true">
 
               <div class="form-field">
                 <label class="mono" for="contact-name">YOUR NAME</label>
@@ -484,7 +510,7 @@
               </div>
 
               <div class="form-field">
-                <label class="mono" for="contact-message">THE PROBLEM (SCRATCH TO END)</label>
+                <label class="mono" for="contact-message">THE PROBLEM</label>
                 <textarea id="contact-message" name="message" rows="4" required placeholder="What needs building or fixing?"></textarea>
               </div>
 
@@ -510,23 +536,12 @@
         <a class="btn btn-box mono" href="#top">Back to top ↑</a>
       </div>
 
-      <div class="mono footer-links">
-        <a href="mailto:jhasantanu9@gmail.com">jhasantanu9@gmail.com</a>
-        <span class="contact-sep" aria-hidden="true">⋄</span>
-        <a href="https://www.linkedin.com/in/santanu-jha-845510292/" target="_blank" rel="noopener noreferrer">linkedin.com/in/santanu-jha-845510292</a>
-        <span class="contact-sep" aria-hidden="true">⋄</span>
-        <a href="https://github.com/jhasantanu9" target="_blank" rel="noopener noreferrer">github.com/jhasantanu9</a>
-        <span class="contact-sep" aria-hidden="true">⋄</span>
-        <a href="https://santanujha.netlify.app/" target="_blank" rel="noopener noreferrer">santanujha.netlify.app</a>
-      </div>
-
       <div class="footer-bottom">
         <span>© 2026 Santanu Jha</span>
-        <span class="mono">PLAIN HTML + CSS · SELF-HOSTED FONTS</span>
       </div>
     </footer>
   </div>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js" async></script>
 </body>
 </html>
