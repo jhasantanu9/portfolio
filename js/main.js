@@ -57,43 +57,43 @@
   const tickets = [
     {
       num: 'TICKET #01',
-      metric: '60%+ drop-off found at KYC',
-      detail: '8-step UUID agent registration funnel across email verification, KYC, and license validation.'
+      problem: 'Nobody knew where agents quit.',
+      fix: 'Built an 8-step registration funnel with UUID tracking across email verification, KYC, and license validation. Found a 60%+ drop-off at KYC.'
     },
     {
       num: 'TICKET #02',
-      metric: '100+ shared events across 4 apps',
-      detail: 'One Mixpanel taxonomy covering Consumer Web, Consumer App, Agent Web, and Agent App.'
+      problem: 'Every team named events differently.',
+      fix: 'Set up one shared taxonomy of 100+ events across Consumer Web, Consumer App, Agent Web, and Agent App covering 6 core workflows.'
     },
     {
       num: 'TICKET #03',
-      metric: '2,351 historical events recovered',
-      detail: 'Python + Mixpanel Import API backfill, QA vs production split, and 6-channel UTM tags.'
+      problem: 'Tracking data had holes and test noise.',
+      fix: 'Built a Python pipeline on the Mixpanel Import API that recovered 2,351 historical events, split QA from production data, and tracked UTMs across 6 channels.'
     },
     {
       num: 'TICKET #04',
-      metric: '400K+ POS records, 2x faster',
-      detail: 'AWS Python FTP pipeline across 4 restaurant locations feeding DOMO dashboards.'
+      problem: 'Sales data lived in four places.',
+      fix: 'Built an AWS-hosted Python ETL pulling 400K+ POS records from 4 restaurant locations via FTP, merging dimensions so DOMO dashboards ran 2x faster.'
     },
     {
       num: 'TICKET #05',
-      metric: '30–100+ leads/day, zero loss',
-      detail: 'Redis round-robin distribution capped at 5 per loan officer with auto connection requests.'
+      problem: 'Leads were slipping through.',
+      fix: 'Set up Redis round-robin assignment for 30–100+ leads a day with zero loss, a cap of 5 per loan officer, and automatic connection requests.'
     },
     {
       num: 'TICKET #06',
-      metric: 'Factory AI vision handover',
-      detail: 'On-site installation, camera ROI & exposure trials, and operator/manager training.'
+      problem: 'AI vision cameras on a noisy factory floor.',
+      fix: 'Commissioned the systems on-site: handled installation, tuned camera ROI and exposure in trials, then trained operators and managers for handover.'
     },
     {
       num: 'TICKET #07',
-      metric: 'Docker VPS website chatbot',
-      detail: 'Cron-scheduled site content extraction into a live Q&A bot built with Claude Code.'
+      problem: 'Visitors had no instant answers on the site.',
+      fix: 'Deployed a company-website chatbot on a VPS using Docker and cron-scheduled content extraction, built with Claude Code.'
     },
     {
       num: 'TICKET #08',
-      metric: '1.4M+ marketplace records synced',
-      detail: 'Traced MySQL, OpenSearch & JSON count mismatches to regex bugs; extended 15-min MLS + Redis feeds.'
+      problem: 'Listing counts did not match across databases.',
+      fix: 'Traced mismatches across MySQL, OpenSearch, API, and JSON feeds (1.4M+ records) to faulty regex category filters; extended 15-min MLS + Redis pipelines.'
     }
   ];
 
@@ -103,23 +103,32 @@
   function renderTicket(idx) {
     const numEl = document.getElementById('hb-num');
     const bodyEl = document.getElementById('hb-body');
-    const metricEl = document.getElementById('hb-metric');
-    const detailEl = document.getElementById('hb-detail');
-    if (!numEl || !metricEl || !detailEl || !bodyEl) return;
+    const problemEl = document.getElementById('hb-problem');
+    const fixEl = document.getElementById('hb-fix');
+    const pills = document.querySelectorAll('.ticket-pill');
+    if (!numEl || !problemEl || !fixEl || !bodyEl) return;
 
-    const item = tickets[(idx + tickets.length) % tickets.length];
+    const safeIdx = ((idx % tickets.length) + tickets.length) % tickets.length;
+    const item = tickets[safeIdx];
+
+    pills.forEach((p, i) => {
+      const active = i === safeIdx;
+      p.classList.toggle('is-current', active);
+      p.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
     if (!isReducedMotion()) {
       bodyEl.classList.add('is-switching');
       setTimeout(() => {
         numEl.textContent = item.num;
-        metricEl.textContent = item.metric;
-        detailEl.textContent = item.detail;
+        problemEl.textContent = item.problem;
+        fixEl.textContent = item.fix;
         bodyEl.classList.remove('is-switching');
       }, 170);
     } else {
       numEl.textContent = item.num;
-      metricEl.textContent = item.metric;
-      detailEl.textContent = item.detail;
+      problemEl.textContent = item.problem;
+      fixEl.textContent = item.fix;
     }
   }
 
@@ -132,17 +141,33 @@
   }
 
   document.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target.closest('#hb-prev, #hb-next') : null;
-    if (!target) return;
-    currentIdx = target.id === 'hb-prev'
-      ? (currentIdx - 1 + tickets.length) % tickets.length
-      : (currentIdx + 1) % tickets.length;
-    stageIdx = 2;
-    highlightStage(stageIdx);
-    renderTicket(currentIdx);
+    const el = event.target instanceof Element ? event.target : null;
+    if (!el) return;
+
+    const pill = el.closest('.ticket-pill[data-ticket]');
+    if (pill) {
+      const idx = Number(pill.getAttribute('data-ticket'));
+      if (!Number.isNaN(idx)) {
+        currentIdx = idx;
+        stageIdx = 2;
+        highlightStage(stageIdx);
+        renderTicket(currentIdx);
+      }
+      return;
+    }
+
+    const navBtn = el.closest('#hb-prev, #hb-next');
+    if (navBtn) {
+      currentIdx = navBtn.id === 'hb-prev'
+        ? (currentIdx - 1 + tickets.length) % tickets.length
+        : (currentIdx + 1) % tickets.length;
+      stageIdx = 2;
+      highlightStage(stageIdx);
+      renderTicket(currentIdx);
+    }
   });
 
-  // 3. Scroll Reveal, Stamp Pop & Background Cycling (activated only on scroll or idle)
+  // 3. Scroll Reveal, Stamp Pop & Background Cycling (activated on scroll or idle)
   let initialized = false;
   let phaseTimer = null;
   let boardTimer = null;
@@ -178,7 +203,7 @@
           currentIdx = (currentIdx + 1) % tickets.length;
           renderTicket(currentIdx);
         }
-      }, 1600);
+      }, 1700);
     }
   }
 
@@ -256,6 +281,58 @@
     window.addEventListener('scroll', initScrollAnimations, { passive: true, once: true });
     window.addEventListener('load', () => setTimeout(startCycles, 4500), { once: true });
   }
+
+  // 4. Section-by-section wheel stepper (allows free scroll inside tall sections)
+  let snapCooldownUntil = 0;
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      if (isReducedMotion() || window.innerWidth < 900) return;
+      if (event.ctrlKey || Math.abs(event.deltaY) < 8) return;
+
+      const now = Date.now();
+      if (now < snapCooldownUntil) {
+        event.preventDefault();
+        return;
+      }
+
+      const sections = [...document.querySelectorAll('.snap-section')];
+      if (!sections.length) return;
+
+      const vh = window.innerHeight;
+      const dir = event.deltaY > 0 ? 1 : -1;
+
+      // Active section: the section currently covering the upper-middle of the viewport
+      let activeIdx = 0;
+      for (let i = 0; i < sections.length; i++) {
+        const r = sections[i].getBoundingClientRect();
+        if (r.top <= vh * 0.45 && r.bottom >= vh * 0.2) {
+          activeIdx = i;
+        }
+      }
+
+      const activeRect = sections[activeIdx].getBoundingClientRect();
+
+      // If current section extends past the viewport in the scroll direction, let it scroll freely
+      if (dir > 0 && activeRect.bottom > vh + 18) return;
+      if (dir < 0 && activeRect.top < -18) return;
+
+      const nextIdx = activeIdx + dir;
+      if (nextIdx < 0 || nextIdx >= sections.length) return;
+
+      event.preventDefault();
+      snapCooldownUntil = now + 720;
+      initScrollAnimations();
+
+      const target = sections[nextIdx];
+      const targetTop = target.id === '' || nextIdx === 0
+        ? 0
+        : target.getBoundingClientRect().top + window.scrollY - 12;
+
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    },
+    { passive: false }
+  );
 
   window.addEventListener('beforeunload', () => {
     if (phaseTimer) clearInterval(phaseTimer);
