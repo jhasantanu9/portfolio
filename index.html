@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Santanu Jha — Something broken? Let's fix it.</title>
-  <meta name="description" content="Santanu Jha in Bengaluru — nearly two years of finding what is stuck, unclear, or broken and sorting it out.">
+  <title>Santanu — Something broken? Let's fix it.</title>
+  <meta name="description" content="Santanu Jha in Bengaluru — nearly two years of finding what is stuck, unclear, or broken and sorting it out end-to-end.">
   <meta name="author" content="Santanu Jha">
   <meta name="theme-color" content="#FAFAF7">
   <link rel="canonical" href="https://jhasantanu9.github.io/portfolio/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Santanu Jha">
-  <meta property="og:title" content="Santanu Jha — Something broken? Let's fix it.">
-  <meta property="og:description" content="A ticket board of problems I closed — messy tracking, broken pipelines, lead routing, and production handovers in Bengaluru.">
+  <meta property="og:site_name" content="Santanu">
+  <meta property="og:title" content="Santanu — Something broken? Let's fix it.">
+  <meta property="og:description" content="A ticket board of problems I closed — messy tracking, broken pipelines, lead routing, automation, and production handovers in Bengaluru.">
   <meta property="og:url" content="https://jhasantanu9.github.io/portfolio/">
   <meta property="og:image" content="https://jhasantanu9.github.io/portfolio/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Santanu Jha — Something broken? Let's fix it.">
+  <meta property="og:image:alt" content="Santanu — Something broken? Let's fix it.">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Santanu Jha — Something broken? Let's fix it.">
-  <meta name="twitter:description" content="A ticket board of problems I closed — messy tracking, broken pipelines, lead routing, and production handovers in Bengaluru.">
+  <meta name="twitter:title" content="Santanu — Something broken? Let's fix it.">
+  <meta name="twitter:description" content="A ticket board of problems I closed — messy tracking, broken pipelines, lead routing, automation, and production handovers in Bengaluru.">
   <meta name="twitter:image" content="https://jhasantanu9.github.io/portfolio/images/og-card.png">
-  <meta name="twitter:image:alt" content="Santanu Jha — Something broken? Let's fix it.">
+  <meta name="twitter:image:alt" content="Santanu — Something broken? Let's fix it.">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-latin-wght-normal.woff2" crossorigin>
@@ -38,8 +38,9 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Santanu Jha",
+    "email": "mailto:jhasantanu9@gmail.com",
     "url": "https://jhasantanu9.github.io/portfolio/",
-    "description": "Problem solver in Bengaluru with nearly two years of experience sorting out broken tracking, pipelines, lead routing, and production handovers.",
+    "description": "Problem solver in Bengaluru with nearly two years of experience sorting out broken tracking, pipelines, lead routing, automation, and production handovers.",
     "homeLocation": {
       "@type": "Place",
       "name": "Bengaluru, India"
@@ -53,8 +54,10 @@
       "name": "T. John Institute of Technology, Bengaluru"
     },
     "sameAs": [
+      "https://www.linkedin.com/in/santanu-jha-845510292/",
       "https://github.com/jhasantanu9",
-      "https://medium.com/@jhasantanu9"
+      "https://medium.com/@jhasantanu9",
+      "https://santanujha.netlify.app/"
     ],
     "knowsAbout": [
       "Python",
@@ -64,17 +67,24 @@
       "Redis",
       "Grafana",
       "Docker",
+      "n8n",
       "Claude Code"
     ]
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="container">
     <header class="site-header">
-      <div class="brand">Santanu Jha</div>
+      <a class="brand" href="#top">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="10" r="6" fill="#F47916"/>
+          <path d="M5 29c0-5.8 4.9-10.5 11-10.5S27 23.2 27 29v1H5v-1z" fill="#F47916"/>
+        </svg>
+        <span>Santanu</span>
+      </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#fixed">Fixed</a>
         <a href="#story">Story</a>
@@ -86,9 +96,46 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="mono status-sticker">BENGALURU · OPEN TO WORK</div>
-        <h1 id="hero-heading" class="hero-title">Something broken?<br>Let's <span class="hl">fix</span> it.</h1>
-        <p class="hero-lead">I'm Santanu. With nearly two years of experience, I spend my days finding what's stuck, unclear or broken, and sorting it out.</p>
+        <div class="hero-grid">
+          <div>
+            <div class="mono status-sticker">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>BENGALURU · OPEN TO WORK</span>
+            </div>
+            <h1 id="hero-heading" class="hero-title">Something broken?<br>Let's <span class="hl">fix</span> it.</h1>
+            <p class="hero-lead">I'm Santanu. With nearly two years of experience, I spend my days finding what's stuck, unclear or broken, and sorting it out.</p>
+            <a class="scroll-cue mono" href="#fixed">
+              <span>SCROLL TO CLOSED TICKETS</span>
+              <span class="scroll-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <aside id="hero-board" class="hero-board" aria-label="Live ticket board preview">
+            <div class="hero-board-head">
+              <span id="hb-num" class="mono">TICKET #01</span>
+              <span class="mono hero-board-status">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>LIVE QUEUE</span>
+              </span>
+            </div>
+
+            <div class="pipeline-steps" aria-hidden="true">
+              <div class="mono pipeline-step">01. BROKEN</div>
+              <div class="mono pipeline-step">02. TRACED</div>
+              <div class="mono pipeline-step is-done">03. FIXED</div>
+            </div>
+
+            <div id="hb-body" class="hero-board-body" aria-live="polite">
+              <div id="hb-metric" class="hero-board-metric">60%+ drop-off found at KYC</div>
+              <div id="hb-detail" class="hero-board-detail">8-step UUID agent registration funnel across email, KYC, and license validation.</div>
+            </div>
+
+            <div class="hero-board-foot">
+              <span class="mono">7 CLOSED TICKETS · 0 FLUFF</span>
+              <button id="hb-next" type="button" class="mono board-next-btn">Next ticket →</button>
+            </div>
+          </aside>
+        </div>
       </section>
 
       <section id="fixed" class="tickets-section" aria-labelledby="fixed-heading">
@@ -96,7 +143,7 @@
         <h2 id="fixed-heading" class="section-title">Closed tickets</h2>
 
         <div class="tickets-grid">
-          <article class="ticket-card rot-a">
+          <article class="ticket-card rot-a" data-reveal>
             <div class="ticket-head">
               <span class="mono">#01</span>
               <span class="mono stamp">FIXED</span>
@@ -111,7 +158,7 @@
             </div>
           </article>
 
-          <article class="ticket-card rot-b">
+          <article class="ticket-card rot-b" data-reveal>
             <div class="ticket-head">
               <span class="mono">#02</span>
               <span class="mono stamp">FIXED</span>
@@ -126,7 +173,7 @@
             </div>
           </article>
 
-          <article class="ticket-card rot-c">
+          <article class="ticket-card rot-c" data-reveal>
             <div class="ticket-head">
               <span class="mono">#03</span>
               <span class="mono stamp">FIXED</span>
@@ -141,7 +188,7 @@
             </div>
           </article>
 
-          <article class="ticket-card rot-a">
+          <article class="ticket-card rot-a" data-reveal>
             <div class="ticket-head">
               <span class="mono">#04</span>
               <span class="mono stamp">FIXED</span>
@@ -156,7 +203,7 @@
             </div>
           </article>
 
-          <article class="ticket-card rot-b">
+          <article class="ticket-card rot-b" data-reveal>
             <div class="ticket-head">
               <span class="mono">#05</span>
               <span class="mono stamp">FIXED</span>
@@ -171,7 +218,7 @@
             </div>
           </article>
 
-          <article class="ticket-card rot-c">
+          <article class="ticket-card rot-c" data-reveal>
             <div class="ticket-head">
               <span class="mono">#06</span>
               <span class="mono stamp">FIXED</span>
@@ -189,27 +236,55 @@
       </section>
 
       <section id="story" class="story-section" aria-labelledby="story-heading">
-        <div class="mono section-eyebrow">CHANGELOG</div>
+        <div class="mono section-eyebrow">WALKTHROUGH</div>
         <h2 id="story-heading" class="section-title">How I got here</h2>
 
-        <div class="changelog">
-          <div class="changelog-row">
-            <div class="mono changelog-date">2019 – 2024</div>
-            <div class="changelog-text">B.E. in Computer Science at T. John Institute of Technology, Bengaluru. Published an IRJET 2024 paper on blockchain voting.</div>
-          </div>
-          <div class="changelog-row">
-            <div class="mono changelog-date">OCT – NOV 2024</div>
-            <div class="changelog-text">Data science intern. Built a multilingual chatbot (EN/ES/FR/DE) with BERT intent classification and a Streamlit monitoring dashboard.</div>
-          </div>
-          <div class="changelog-row">
-            <div class="mono changelog-date">JAN 2025 – NOW</div>
-            <div class="changelog-text">Techasoft Private Limited, Bengaluru. Nearly two years of picking up whatever was unclear or broken — including a Docker website chatbot (cron-scheduled content extraction) on a VPS, built with Claude Code.</div>
-          </div>
+        <div class="walkthrough">
+          <article class="walk-step" data-reveal>
+            <div class="walk-head">
+              <span class="mono walk-badge">STEP 01</span>
+              <span class="mono walk-date">2019 – 2024</span>
+            </div>
+            <h3 class="walk-title">B.E. in Computer Science — T. John Institute of Technology, Bengaluru</h3>
+            <p class="walk-text">Learned the core systems (data structures, DBMS, OS, networking, ML, cloud) and published an IRJET 2024 paper on an online blockchain voting system, presented to 300+ industry professionals.</p>
+          </article>
+
+          <article class="walk-step" data-reveal>
+            <div class="walk-head">
+              <span class="mono walk-badge">STEP 02</span>
+              <span class="mono walk-date">OCT – NOV 2024</span>
+            </div>
+            <h3 class="walk-title">Data Science Internship — Multilingual Support Bot</h3>
+            <p class="walk-text">Built a customer-service chatbot in four languages (English, Spanish, French, German) with language detection, BERT intent classification, and a Streamlit monitoring dashboard.</p>
+          </article>
+
+          <article class="walk-step" data-reveal>
+            <div class="walk-head">
+              <span class="mono walk-badge">STEP 03</span>
+              <span class="mono walk-date">JAN 2025 – NOW · NEARLY TWO YEARS</span>
+            </div>
+            <h3 class="walk-title">Techasoft Private Limited, Bengaluru — Picking up whatever was stuck</h3>
+            <ul class="walk-bullets">
+              <li><strong>Marketplace data quality &amp; MLS feeds:</strong> Traced QA count mismatches across MySQL, OpenSearch, the API, and source JSON feeds (1.4M+ property records, ~400K active) to faulty regex category filters; diagnosed slow queries and extended daily + 15-minute MLS syncs (open houses, agent-property mapping, Redis-cached likes), plus an OpenStreetMap map PoC.</li>
+              <li><strong>Product tracking from scratch:</strong> Defined a 100+ event taxonomy across Consumer Web, Consumer App, Agent Web, and Agent App (6 workflows); built an 8-step UUID agent registration funnel (found 60%+ KYC drop-off); recovered 2,351 historical events via Python + Mixpanel Import API; split QA vs production events and set up 6-channel UTM tracking.</li>
+              <li><strong>Pipelines, lead routing &amp; monitoring:</strong> Shipped an AWS Python FTP pipeline for 400K+ POS records across 4 restaurants (2x faster DOMO dashboards); built Redis round-robin lead routing (30–100+ leads/day, zero loss, cap of 5 per loan officer, auto connection requests); configured Grafana dashboards tracking p95/p99 API latency and error rates.</li>
+              <li><strong>Automation, AI &amp; factory floors:</strong> Commissioned AI vision inspection systems on factory floors (installation, camera ROI/exposure trials, operator and manager handover); built an n8n retail inventory workflow demo (multi-source ingestion, ML replenishment API, email approvals, Gemini-drafted reports) and presented self-hosted n8n internally; deployed a Docker website chatbot (cron content sync) on a VPS using Claude Code; ran a synthetic-data genome-report feasibility study.</li>
+            </ul>
+          </article>
+
+          <article class="walk-step" data-reveal>
+            <div class="walk-head">
+              <span class="mono walk-badge">STEP 04</span>
+              <span class="mono walk-date">ON MY OWN TIME</span>
+            </div>
+            <h3 class="walk-title">Custom tools, storefronts, scrapers &amp; RAG apps</h3>
+            <p class="walk-text">Building Cadence (Python orchestrator rotating coding-agent CLIs on usage limits, committing only passing checks) and Reader's Hub (Medusa, Next.js, Postgres, Valkey, Meilisearch in Docker — in progress); built Al Gafoor Store (personal/freelance D2C storefront with Claude Code), Blog Query Chatbot (LangChain, FAISS, Gemini RAG), SmartLock Market Entry (Flipkart SQLite scraper + report), and live web apps.</p>
+          </article>
         </div>
 
-        <p class="story-note">I mostly use Python, SQL, Mixpanel, AWS, Redis, Grafana, Docker, and Claude Code.</p>
+        <p class="story-note" data-reveal>I use whatever a problem requires — Python, SQL, Mixpanel, AWS, Redis, Grafana, Docker, n8n for custom business problems, and Claude Code — to solve workflows end-to-end with technology.</p>
 
-        <div class="certs-block">
+        <div class="certs-block" data-reveal>
           <div class="mono certs-label">CERTIFICATIONS</div>
           <ul class="certs-grid">
             <li class="cert-item">
@@ -291,28 +366,28 @@
         <h2 id="side-heading" class="section-title">Side quests</h2>
 
         <div class="quests-grid">
-          <article class="quest-card qrot-a">
+          <article class="quest-card qrot-a" data-reveal>
             <h3 class="quest-title">Al Gafoor Store</h3>
             <p class="quest-desc">A personal/freelance D2C storefront I built with Claude Code.</p>
           </article>
 
-          <article class="quest-card qrot-b">
+          <article class="quest-card qrot-b" data-reveal>
             <h3 class="quest-title">Reader's Hub</h3>
             <p class="quest-desc">An online bookstore I'm building. In progress — not live yet.</p>
           </article>
 
-          <article class="quest-card qrot-c">
+          <article class="quest-card qrot-c" data-reveal>
             <h3 class="quest-title"><a href="https://know-your-heart.onrender.com/" target="_blank" rel="noopener noreferrer">Know Your Heart ↗</a></h3>
             <p class="quest-desc">A small web app you can try for heart-risk checks.</p>
           </article>
 
-          <article class="quest-card qrot-d">
+          <article class="quest-card qrot-d" data-reveal>
             <h3 class="quest-title"><a href="https://mamaa-financial-performance.streamlit.app/" target="_blank" rel="noopener noreferrer">MAMAA Financials ↗</a></h3>
             <p class="quest-desc">A financial analysis app built in Streamlit.</p>
           </article>
         </div>
 
-        <div class="archive-bar" aria-label="Earlier live dashboards and apps">
+        <div class="archive-bar" aria-label="Earlier live dashboards and apps" data-reveal>
           <span class="mono archive-label">EARLIER LIVE LINKS</span>
           <div class="archive-links">
             <a href="https://halloween-candy-rankings.streamlit.app/" target="_blank" rel="noopener noreferrer">Halloween Candy (Streamlit) ↗</a>
@@ -328,35 +403,35 @@
         <h2 id="writing-heading" class="section-title">Notes I wrote down</h2>
 
         <ul class="writing-list">
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">AUG 2026</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/the-same-skill-different-wires-f705a9dc6297" target="_blank" rel="noopener noreferrer">The Same Skill, Different Wires ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">MAR 2025</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/mixpanel-and-product-analytics-unlocking-user-insights-for-growth-2270792d51c4" target="_blank" rel="noopener noreferrer">Mixpanel and Product Analytics: Unlocking User Insights for Growth ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">MAR 2025</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/i-just-noticed-whatsapps-1-024-member-limit-and-it-s-the-same-reason-1-mb-1-024-kb-e4f1c40e596a" target="_blank" rel="noopener noreferrer">I Just Noticed WhatsApp's 1,024-Member Limit — And It's the Same Reason 1 MB = 1,024 KB ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">JAN 2025</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/git-a-beginners-friendly-guide-with-a-story-e9132c7b1e36" target="_blank" rel="noopener noreferrer">Git: A Beginner's Friendly Guide with a Story ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">DEC 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/cracking-the-smart-lock-market-a-data-driven-market-entry-strategy-669f79774699" target="_blank" rel="noopener noreferrer">Cracking the Smart Lock Market: A Data-Driven Market Entry Strategy ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">OCT 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/halloween-candy-dashboard-a-data-driven-approach-to-trick-or-treat-perfection-6e1fbc2132ba" target="_blank" rel="noopener noreferrer">Halloween Candy Dashboard: A Data-Driven Approach to Trick-or-Treat Perfection ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">OCT 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/know-your-heart-an-ai-driven-cardiovascular-risk-assessment-tool-7b03d5996e37" target="_blank" rel="noopener noreferrer">Know Your Heart: An AI-Driven Cardiovascular Risk Assessment Tool ↗</a>
           </li>
-          <li class="writing-row">
+          <li class="writing-row" data-reveal>
             <span class="mono writing-date">OCT 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/predicting-stock-prices-with-machine-learning-analyzing-mamaa-financial-performance-66abff1d3842" target="_blank" rel="noopener noreferrer">Predicting Stock Prices with Machine Learning: Analyzing MAMAA Financial Performance ↗</a>
           </li>
@@ -368,13 +443,25 @@
           <div class="contact-copy">
             <h2 id="contact-heading" class="contact-title">Got a problem? Open a new ticket.</h2>
             <p class="contact-lead">I'm open to new roles in Bengaluru or remote. Tell me what needs fixing — not just one stuck piece, a complete problem from scratch to end.</p>
+
             <div class="contact-actions">
-              <a class="btn" href="mailto:YOUR-EMAIL" data-placeholder="email">[YOUR EMAIL]</a>
-              <a class="contact-link placeholder-mark" href="#placeholder-linkedin" data-placeholder="linkedin" aria-label="LinkedIn URL placeholder">[LINKEDIN URL]</a>
-              <a class="contact-link placeholder-mark" href="#placeholder-resume" data-placeholder="resume" aria-label="Resume PDF link placeholder">[RESUME PDF]</a>
-              <a class="contact-link" href="https://github.com/jhasantanu9" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a class="contact-link" href="https://medium.com/@jhasantanu9" target="_blank" rel="noopener noreferrer">Medium</a>
+              <a class="btn" href="mailto:jhasantanu9@gmail.com">jhasantanu9@gmail.com</a>
+              <a class="btn btn-box" href="https://www.linkedin.com/in/santanu-jha-845510292/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="btn btn-box btn-placeholder" href="#placeholder-resume" data-placeholder="resume" aria-label="Resume PDF link placeholder">[RESUME PDF]</a>
+              <a class="btn btn-box" href="https://github.com/jhasantanu9" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-box" href="https://medium.com/@jhasantanu9" target="_blank" rel="noopener noreferrer">Medium ↗</a>
+              <a class="btn btn-box" href="https://santanujha.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio v1 ↗</a>
             </div>
+
+            <p class="mono contact-strip">
+              <a href="mailto:jhasantanu9@gmail.com">jhasantanu9@gmail.com</a>
+              <span class="contact-sep" aria-hidden="true">⋄</span>
+              <a href="https://www.linkedin.com/in/santanu-jha-845510292/" target="_blank" rel="noopener noreferrer">linkedin.com/in/santanu-jha-845510292</a>
+              <span class="contact-sep" aria-hidden="true">⋄</span>
+              <a href="https://github.com/jhasantanu9" target="_blank" rel="noopener noreferrer">github.com/jhasantanu9</a>
+              <span class="contact-sep" aria-hidden="true">⋄</span>
+              <a href="https://santanujha.netlify.app/" target="_blank" rel="noopener noreferrer">santanujha.netlify.app</a>
+            </p>
           </div>
 
           <div class="ticket-form-card">
@@ -383,7 +470,7 @@
               <span class="mono ticket-tag">OPEN</span>
             </div>
 
-            <form id="ticket-form" class="ticket-form" action="https://formspree.io/f/[YOUR FORMSPREE ID]" method="POST" data-mailto="YOUR-EMAIL">
+            <form id="ticket-form" class="ticket-form" action="https://formspree.io/f/[YOUR FORMSPREE ID]" method="POST" data-mailto="jhasantanu9@gmail.com">
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only-field" aria-hidden="true">
 
               <div class="form-field">
@@ -398,7 +485,7 @@
 
               <div class="form-field">
                 <label class="mono" for="contact-message">THE PROBLEM (SCRATCH TO END)</label>
-                <textarea id="contact-message" name="message" rows="4" required placeholder="What needs building or fixing from scratch to end?"></textarea>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="What needs building or fixing?"></textarea>
               </div>
 
               <div class="form-footer">
@@ -412,7 +499,31 @@
     </main>
 
     <footer class="site-footer">
-      © 2026 Santanu Jha
+      <div class="footer-top">
+        <div class="footer-brand">
+          <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="10" r="6" fill="#F47916"/>
+            <path d="M5 29c0-5.8 4.9-10.5 11-10.5S27 23.2 27 29v1H5v-1z" fill="#F47916"/>
+          </svg>
+          <span>Santanu · Bengaluru, India</span>
+        </div>
+        <a class="btn btn-box mono" href="#top">Back to top ↑</a>
+      </div>
+
+      <div class="mono footer-links">
+        <a href="mailto:jhasantanu9@gmail.com">jhasantanu9@gmail.com</a>
+        <span class="contact-sep" aria-hidden="true">⋄</span>
+        <a href="https://www.linkedin.com/in/santanu-jha-845510292/" target="_blank" rel="noopener noreferrer">linkedin.com/in/santanu-jha-845510292</a>
+        <span class="contact-sep" aria-hidden="true">⋄</span>
+        <a href="https://github.com/jhasantanu9" target="_blank" rel="noopener noreferrer">github.com/jhasantanu9</a>
+        <span class="contact-sep" aria-hidden="true">⋄</span>
+        <a href="https://santanujha.netlify.app/" target="_blank" rel="noopener noreferrer">santanujha.netlify.app</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Santanu Jha</span>
+        <span class="mono">PLAIN HTML + CSS · SELF-HOSTED FONTS</span>
+      </div>
     </footer>
   </div>
 
