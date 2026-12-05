@@ -137,7 +137,7 @@ button:focus-visible {
 /* Section snap & entrance */
 .snap-section {
   scroll-snap-align: start;
-  scroll-margin-top: 20px;
+  scroll-margin-top: 16px;
 }
 
 @media (min-width: 900px) {
@@ -149,27 +149,19 @@ button:focus-visible {
   }
 }
 
-.section-foot-cue {
-  margin-top: 28px;
+.snap-section.is-entering {
+  animation: section-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.section-next-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: var(--border);
-  background: var(--white);
-  box-shadow: var(--shadow-sm);
-  text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.section-next-link:hover {
-  background: var(--yellow);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
+@keyframes section-enter {
+  from {
+    opacity: 0.72;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Header & Nav */
@@ -225,7 +217,7 @@ button:focus-visible {
 
 /* Hero */
 .hero {
-  padding: 24px 0 56px;
+  padding: 18px 0 40px;
   position: relative;
 }
 
@@ -239,7 +231,7 @@ button:focus-visible {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 24px;
   align-items: center;
 }
 
@@ -307,17 +299,14 @@ button:focus-visible {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 8px 14px;
-  border: var(--border);
-  background: var(--white);
-  box-shadow: var(--shadow-sm);
+  padding: 6px 4px;
+  color: var(--ink-subtle);
   text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  transition: color 160ms ease;
 }
 
 .scroll-cue:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
 }
 
 .scroll-arrow {
@@ -334,12 +323,24 @@ button:focus-visible {
 .hero-workbench {
   background: var(--white);
   border: var(--border);
-  box-shadow: var(--shadow-lg);
-  padding: 22px;
-  transform: rotate(1deg);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  width: calc(100% - 10px);
+  margin: 0 auto;
+  transform: rotate(0.8deg);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+}
+
+@media (min-width: 900px) {
+  .hero-workbench {
+    width: 100%;
+    padding: 22px;
+    gap: 16px;
+    box-shadow: var(--shadow-lg);
+    transform: rotate(1deg);
+  }
 }
 
 .workbench-head {
@@ -1208,7 +1209,8 @@ button:focus-visible {
 
   .live-dot,
   .scroll-arrow,
-  .stamp.is-pop {
+  .stamp.is-pop,
+  .snap-section.is-entering {
     animation: none;
   }
 
@@ -1216,7 +1218,6 @@ button:focus-visible {
   .walk-step,
   .btn,
   .scroll-cue,
-  .section-next-link,
   .pipeline-step,
   .workbench-phase,
   .hero-board-body,
@@ -1237,7 +1238,6 @@ button:focus-visible {
 
   .btn:hover,
   .scroll-cue:hover,
-  .section-next-link:hover,
   .board-next-btn:hover,
   .ticket-pill:hover {
     transform: none;
