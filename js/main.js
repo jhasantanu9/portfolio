@@ -282,13 +282,23 @@
     window.addEventListener('load', () => setTimeout(startCycles, 4500), { once: true });
   }
 
-  // 4. Section-by-section wheel stepper (allows free scroll inside tall sections)
+  // 4. Section-by-section wheel stepper (works at all widths; allows free scroll inside tall sections)
   let snapCooldownUntil = 0;
+  function animateSectionEntrance(section) {
+    if (!section || isReducedMotion()) return;
+    section.classList.remove('is-entering');
+    void section.offsetWidth;
+    section.classList.add('is-entering');
+    section.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+  }
+
   window.addEventListener(
     'wheel',
     (event) => {
-      if (isReducedMotion() || window.innerWidth < 900) return;
+      if (isReducedMotion()) return;
       if (event.ctrlKey || Math.abs(event.deltaY) < 8) return;
+      const targetEl = event.target instanceof Element ? event.target : null;
+      if (targetEl && targetEl.closest('textarea')) return;
 
       const now = Date.now();
       if (now < snapCooldownUntil) {
@@ -302,7 +312,6 @@
       const vh = window.innerHeight;
       const dir = event.deltaY > 0 ? 1 : -1;
 
-      // Active section: the section currently covering the upper-middle of the viewport
       let activeIdx = 0;
       for (let i = 0; i < sections.length; i++) {
         const r = sections[i].getBoundingClientRect();
@@ -313,7 +322,7 @@
 
       const activeRect = sections[activeIdx].getBoundingClientRect();
 
-      // If current section extends past the viewport in the scroll direction, let it scroll freely
+      // If current section extends past the viewport in the scroll direction, let it scroll freely inside
       if (dir > 0 && activeRect.bottom > vh + 18) return;
       if (dir < 0 && activeRect.top < -18) return;
 
@@ -321,14 +330,21 @@
       if (nextIdx < 0 || nextIdx >= sections.length) return;
 
       event.preventDefault();
-      snapCooldownUntil = now + 720;
+      snapCooldownUntil = now + 700;
       initScrollAnimations();
 
-      const target = sections[nextIdx];
-      const targetTop = target.id === '' || nextIdx === 0
-        ? 0
-        : target.getBoundingClientRect().top + window.scrollY - 12;
+      const nextSection = sections[nextIdx];
+      let targetTop;
+      if (nextIdx === 0) {
+        targetTop = 0;
+      } else if (dir < 0 && nextSection.offsetHeight > vh) {
+        // When scrolling UP into a tall section, land at its bottom so you scroll upward through it naturally
+        targetTop = nextSection.getBoundingClientRect().bottom + window.scrollY - vh + 12;
+      } else {
+        targetTop = nextSection.getBoundingClientRect().top + window.scrollY - 12;
+      }
 
+      animateSectionEntrance(nextSection);
       window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
     },
     { passive: false }
