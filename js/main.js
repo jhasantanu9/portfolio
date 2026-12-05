@@ -1,12 +1,64 @@
 (() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Live Hero Workbench Ticket Switcher
+  // 1. Direct Email Ticket Form via FormSubmit AJAX
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!form || form.id !== 'ticket-form') return;
+
+    event.preventDefault();
+    const statusEl = document.getElementById('form-status');
+    const data = new FormData(form);
+    if (String(data.get('_honey') || '').trim() !== '') return;
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) {
+      statusEl.className = 'mono form-status';
+      statusEl.textContent = 'Sending ticket...';
+    }
+
+    try {
+      const res = await fetch(form.dataset.ajaxAction || form.getAttribute('action'), {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+
+      const payload = await res.json().catch(() => ({}));
+      const ok = res.ok && payload.success !== 'false' && payload.success !== false;
+
+      if (ok) {
+        form.reset();
+        if (statusEl) {
+          statusEl.className = 'mono form-status is-ok';
+          statusEl.textContent = 'Ticket sent to jhasantanu9@gmail.com. I will reply soon.';
+        }
+      } else if (statusEl) {
+        const msg = String(payload.message || '');
+        statusEl.className = 'mono form-status is-err';
+        if (/activat/i.test(msg)) {
+          statusEl.textContent = 'Form awaiting 1-click inbox activation on jhasantanu9@gmail.com — check email or message directly.';
+        } else {
+          statusEl.textContent = msg || 'Could not deliver right now — please email jhasantanu9@gmail.com directly.';
+        }
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.className = 'mono form-status is-err';
+        statusEl.textContent = 'Network error — please email jhasantanu9@gmail.com directly.';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  // 2. Closed Tickets Interactive Spotlight Board inside #fixed
   const tickets = [
     {
       num: 'TICKET #01',
       metric: '60%+ drop-off found at KYC',
-      detail: '8-step UUID agent registration funnel across email, KYC, and license validation.'
+      detail: '8-step UUID agent registration funnel across email verification, KYC, and license validation.'
     },
     {
       num: 'TICKET #02',
@@ -37,25 +89,26 @@
       num: 'TICKET #07',
       metric: 'Docker VPS website chatbot',
       detail: 'Cron-scheduled site content extraction into a live Q&A bot built with Claude Code.'
+    },
+    {
+      num: 'TICKET #08',
+      metric: '1.4M+ marketplace records synced',
+      detail: 'Traced MySQL, OpenSearch & JSON count mismatches to regex bugs; extended 15-min MLS + Redis feeds.'
     }
   ];
 
-  const board = document.getElementById('hero-board');
-  const numEl = document.getElementById('hb-num');
-  const bodyEl = document.getElementById('hb-body');
-  const metricEl = document.getElementById('hb-metric');
-  const detailEl = document.getElementById('hb-detail');
-  const nextBtn = document.getElementById('hb-next');
-  const stepEls = document.querySelectorAll('.pipeline-step');
-
   let currentIdx = 0;
   let stageIdx = 2;
-  let autoTimer = null;
 
   function renderTicket(idx) {
+    const numEl = document.getElementById('hb-num');
+    const bodyEl = document.getElementById('hb-body');
+    const metricEl = document.getElementById('hb-metric');
+    const detailEl = document.getElementById('hb-detail');
     if (!numEl || !metricEl || !detailEl || !bodyEl) return;
-    const item = tickets[idx % tickets.length];
-    if (!reducedMotion) {
+
+    const item = tickets[(idx + tickets.length) % tickets.length];
+    if (!isReducedMotion()) {
       bodyEl.classList.add('is-switching');
       setTimeout(() => {
         numEl.textContent = item.num;
@@ -71,30 +124,53 @@
   }
 
   function highlightStage(s) {
+    const stepEls = document.querySelectorAll('.pipeline-step');
     stepEls.forEach((el, i) => {
       el.classList.toggle('is-active', i === s && s < 2);
       el.classList.toggle('is-done', i === 2 && s === 2);
     });
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      currentIdx = (currentIdx + 1) % tickets.length;
-      stageIdx = 2;
-      highlightStage(stageIdx);
-      renderTicket(currentIdx);
-    });
-  }
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('#hb-prev, #hb-next') : null;
+    if (!target) return;
+    currentIdx = target.id === 'hb-prev'
+      ? (currentIdx - 1 + tickets.length) % tickets.length
+      : (currentIdx + 1) % tickets.length;
+    stageIdx = 2;
+    highlightStage(stageIdx);
+    renderTicket(currentIdx);
+  });
 
-  if (!reducedMotion && board) {
-    let paused = false;
-    board.addEventListener('mouseenter', () => { paused = true; });
-    board.addEventListener('mouseleave', () => { paused = false; });
-    board.addEventListener('focusin', () => { paused = true; });
-    board.addEventListener('focusout', () => { paused = false; });
+  // 3. Scroll Reveal, Stamp Pop & Background Cycling (activated only on scroll or idle)
+  let initialized = false;
+  let phaseTimer = null;
+  let boardTimer = null;
 
-    const startCycle = () => {
-      autoTimer = window.setInterval(() => {
+  function startCycles() {
+    if (initialized) return;
+    initialized = true;
+    if (isReducedMotion()) return;
+
+    const phaseEls = document.querySelectorAll('.workbench-phase');
+    let phaseIdx = 0;
+    if (phaseEls.length) {
+      phaseTimer = window.setInterval(() => {
+        if (document.hidden) return;
+        phaseIdx = (phaseIdx + 1) % phaseEls.length;
+        phaseEls.forEach((el, i) => el.classList.toggle('is-active', i === phaseIdx));
+      }, 2200);
+    }
+
+    const board = document.getElementById('ticket-spotlight');
+    if (board) {
+      let paused = false;
+      board.addEventListener('mouseenter', () => { paused = true; });
+      board.addEventListener('mouseleave', () => { paused = false; });
+      board.addEventListener('focusin', () => { paused = true; });
+      board.addEventListener('focusout', () => { paused = false; });
+
+      boardTimer = window.setInterval(() => {
         if (paused || document.hidden) return;
         stageIdx = (stageIdx + 1) % 3;
         highlightStage(stageIdx);
@@ -102,19 +178,16 @@
           currentIdx = (currentIdx + 1) % tickets.length;
           renderTicket(currentIdx);
         }
-      }, 1500);
-    };
-
-    if (document.readyState === 'complete') {
-      setTimeout(startCycle, 2200);
-    } else {
-      window.addEventListener('load', () => setTimeout(startCycle, 2200), { once: true });
+      }, 1600);
     }
   }
 
-  // 2. Scroll Reveal & Stamp Pop (deferred until scroll so initial paint stays instant)
+  let revealsInitialized = false;
   function initScrollAnimations() {
-    if (reducedMotion || !('IntersectionObserver' in window)) return;
+    if (revealsInitialized) return;
+    revealsInitialized = true;
+    startCycles();
+    if (isReducedMotion() || !('IntersectionObserver' in window)) return;
 
     const revealTargets = [...document.querySelectorAll('[data-reveal]')];
     const stamps = [...document.querySelectorAll('.stamp')];
@@ -177,88 +250,15 @@
     }
   }
 
-  function onFirstScroll() {
-    window.removeEventListener('scroll', onFirstScroll);
-    initScrollAnimations();
-  }
-
   if (window.scrollY > 0) {
     initScrollAnimations();
   } else {
-    window.addEventListener('scroll', onFirstScroll, { passive: true, once: true });
+    window.addEventListener('scroll', initScrollAnimations, { passive: true, once: true });
+    window.addEventListener('load', () => setTimeout(startCycles, 4500), { once: true });
   }
-
-  // 3. Contact Ticket Form (Formspree + automatic mailto fallback)
-  const form = document.getElementById('ticket-form');
-  const statusEl = document.getElementById('form-status');
-  if (!form || !statusEl) return;
-
-  function openMailtoFallback(name, email, message, note) {
-    const targetEmail = (form.dataset.mailto || 'jhasantanu9@gmail.com').trim();
-    const subject = encodeURIComponent(`New ticket from ${name}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-    statusEl.className = 'mono form-status is-ok';
-    statusEl.textContent = note;
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    if (String(data.get('_gotcha') || '').trim() !== '') return;
-
-    const name = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const message = String(data.get('message') || '').trim();
-    const action = form.getAttribute('action') || '';
-
-    if (action.includes('[YOUR FORMSPREE ID]')) {
-      openMailtoFallback(
-        name,
-        email,
-        message,
-        'Opened your email app with this ticket pre-filled.'
-      );
-      return;
-    }
-
-    const submitBtn = form.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-    statusEl.className = 'mono form-status';
-    statusEl.textContent = 'Sending ticket...';
-
-    try {
-      const res = await fetch(action, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-      });
-
-      if (res.ok) {
-        form.reset();
-        statusEl.className = 'mono form-status is-ok';
-        statusEl.textContent = 'Ticket sent. Thanks — I will reply by email.';
-      } else {
-        openMailtoFallback(
-          name,
-          email,
-          message,
-          'Could not submit online — opened your email app instead.'
-        );
-      }
-    } catch {
-      openMailtoFallback(
-        name,
-        email,
-        message,
-        'Network error — opened your email app with your message.'
-      );
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  });
 
   window.addEventListener('beforeunload', () => {
-    if (autoTimer) clearInterval(autoTimer);
+    if (phaseTimer) clearInterval(phaseTimer);
+    if (boardTimer) clearInterval(boardTimer);
   });
 })();
