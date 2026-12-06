@@ -1,12 +1,16 @@
-Lighthouse Mobile Audit (http://127.0.0.1:4174/)
-================================================
-performance: 94
-accessibility: 100
-best-practices: 100
-seo: 100
-
-First Contentful Paint: 0.9 s
-Largest Contentful Paint: 2.0 s
-Total Blocking Time: 250 ms
-Cumulative Layout Shift: 0
-Speed Index: 1.1 s
+{
+  "categories": {
+    "performance": 95,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "fcp": "0.9 s",
+    "lcp": "0.9 s",
+    "tbt": "260 ms",
+    "cls": "0",
+    "si": "1.1 s"
+  },
+  "nonPerfFailures": []
+}
