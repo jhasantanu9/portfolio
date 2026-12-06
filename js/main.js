@@ -1,7 +1,7 @@
 (() => {
   const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Direct Email Ticket Form via FormSubmit AJAX
+  // 1. Direct Email Ticket Form via FormSubmit AJAX (no scroll interference)
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!form || form.id !== 'ticket-form') return;
@@ -53,7 +53,7 @@
     }
   });
 
-  // 2. Closed Tickets Interactive Spotlight Board inside #fixed
+  // 2. Closed Tickets Interactive Board (250ms slide + fade swap)
   const tickets = [
     {
       num: 'TICKET #01',
@@ -117,19 +117,26 @@
       p.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    if (!isReducedMotion()) {
-      bodyEl.classList.add('is-switching');
-      setTimeout(() => {
-        numEl.textContent = item.num;
-        problemEl.textContent = item.problem;
-        fixEl.textContent = item.fix;
-        bodyEl.classList.remove('is-switching');
-      }, 170);
-    } else {
+    if (isReducedMotion()) {
       numEl.textContent = item.num;
       problemEl.textContent = item.problem;
       fixEl.textContent = item.fix;
+      return;
     }
+
+    bodyEl.classList.add('is-leaving');
+    setTimeout(() => {
+      numEl.textContent = item.num;
+      problemEl.textContent = item.problem;
+      fixEl.textContent = item.fix;
+      bodyEl.classList.remove('is-leaving');
+      bodyEl.classList.add('is-entering');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bodyEl.classList.remove('is-entering');
+        });
+      });
+    }, 130);
   }
 
   function highlightStage(s) {
@@ -167,14 +174,14 @@
     }
   });
 
-  // 3. Scroll Reveal, Stamp Pop & Background Cycling (activated on scroll or idle)
-  let initialized = false;
+  // 3. Progressive Observers (section reveals, stamps, right-edge dots, walkthrough highlight)
+  let cyclesStarted = false;
   let phaseTimer = null;
   let boardTimer = null;
 
   function startCycles() {
-    if (initialized) return;
-    initialized = true;
+    if (cyclesStarted) return;
+    cyclesStarted = true;
     if (isReducedMotion()) return;
 
     const phaseEls = document.querySelectorAll('.workbench-phase');
@@ -203,152 +210,212 @@
           currentIdx = (currentIdx + 1) % tickets.length;
           renderTicket(currentIdx);
         }
-      }, 1700);
+      }, 1900);
     }
   }
 
-  let revealsInitialized = false;
-  function initScrollAnimations() {
-    if (revealsInitialized) return;
-    revealsInitialized = true;
-    startCycles();
-    if (isReducedMotion() || !('IntersectionObserver' in window)) return;
+  function setupObservers() {
+    const sections = [...document.querySelectorAll('.snap-section')];
+    const dotLinks = [...document.querySelectorAll('.section-dot')];
+    const walkSteps = [...document.querySelectorAll('.walk-step')];
+    const badgeEl = document.getElementById('story-active-badge');
+    const dateEl = document.getElementById('story-active-date');
+    const titleEl = document.getElementById('story-active-title');
+    const fillEl = document.getElementById('story-progress-fill');
 
-    const revealTargets = [...document.querySelectorAll('[data-reveal]')];
-    const stamps = [...document.querySelectorAll('.stamp')];
-
-    const revealAboveAndInView = () => {
-      for (const el of revealTargets) {
-        if (el.classList.contains('is-revealed')) continue;
-        if (el.getBoundingClientRect().top <= window.innerHeight * 0.98) {
-          el.classList.add('is-revealed');
+    function setActiveDot(sectionId) {
+      dotLinks.forEach((dot) => {
+        const match = dot.getAttribute('data-dot-target') === sectionId;
+        dot.classList.toggle('is-current', match);
+        if (match) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
         }
-      }
-    };
-
-    const pendingReveals = revealTargets.filter((el) => {
-      return el.getBoundingClientRect().top > window.innerHeight * 0.96;
-    });
-
-    if (pendingReveals.length) {
-      document.documentElement.classList.add('reveal-ready');
-      revealAboveAndInView();
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          let hit = false;
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              revealObserver.unobserve(entry.target);
-              hit = true;
-            }
-          }
-          if (hit) revealAboveAndInView();
-        },
-        { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
-      );
-
-      for (const el of pendingReveals) {
-        revealObserver.observe(el);
-      }
-
-      window.addEventListener('scroll', revealAboveAndInView, { passive: true });
+      });
     }
 
-    if (stamps.length) {
-      const stampObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-pop');
-              stampObserver.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.3 }
-      );
-
-      for (const stamp of stamps) {
-        stampObserver.observe(stamp);
+    function setActiveWalkStep(stepEl) {
+      const idx = Number(stepEl.getAttribute('data-step') || '0');
+      walkSteps.forEach((el) => el.classList.toggle('is-active', el === stepEl));
+      if (badgeEl) badgeEl.textContent = stepEl.getAttribute('data-step-badge') || '';
+      if (dateEl) dateEl.textContent = stepEl.getAttribute('data-step-date') || '';
+      if (titleEl) titleEl.textContent = stepEl.getAttribute('data-step-title') || '';
+      if (fillEl) {
+        const ratio = (idx + 1) / Math.max(1, walkSteps.length);
+        fillEl.style.transform = `scaleX(${ratio})`;
       }
     }
-  }
 
-  if (window.scrollY > 0) {
-    initScrollAnimations();
-  } else {
-    window.addEventListener('scroll', initScrollAnimations, { passive: true, once: true });
-    window.addEventListener('load', () => setTimeout(startCycles, 4500), { once: true });
-  }
+    // Smooth anchor jumps bypass intermediate scroll-snap-stop: always traps
+    let jumpClearTimer = null;
+    let activeJumpId = null;
 
-  // 4. Section-by-section wheel stepper (works at all widths; allows free scroll inside tall sections)
-  let snapCooldownUntil = 0;
-  function animateSectionEntrance(section) {
-    if (!section || isReducedMotion()) return;
-    section.classList.remove('is-entering');
-    void section.offsetWidth;
-    section.classList.add('is-entering');
-    section.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
-  }
-
-  window.addEventListener(
-    'wheel',
-    (event) => {
-      if (isReducedMotion()) return;
-      if (event.ctrlKey || Math.abs(event.deltaY) < 8) return;
-      const targetEl = event.target instanceof Element ? event.target : null;
-      if (targetEl && targetEl.closest('textarea')) return;
-
-      const now = Date.now();
-      if (now < snapCooldownUntil) {
-        event.preventDefault();
+    function syncActiveDot() {
+      if (activeJumpId || !sections.length) return;
+      if (window.scrollY <= 24) {
+        setActiveDot(sections[0].id);
         return;
       }
-
-      const sections = [...document.querySelectorAll('.snap-section')];
-      if (!sections.length) return;
-
-      const vh = window.innerHeight;
-      const dir = event.deltaY > 0 ? 1 : -1;
-
-      let activeIdx = 0;
-      for (let i = 0; i < sections.length; i++) {
-        const r = sections[i].getBoundingClientRect();
-        if (r.top <= vh * 0.45 && r.bottom >= vh * 0.2) {
-          activeIdx = i;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+        setActiveDot(sections[sections.length - 1].id);
+        return;
+      }
+      const midY = window.innerHeight * 0.45;
+      let currentId = sections[0].id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= midY) {
+          currentId = sec.id;
         }
       }
+      setActiveDot(currentId);
+    }
 
-      const activeRect = sections[activeIdx].getBoundingClientRect();
+    function syncActiveWalkStep() {
+      if (!walkSteps.length) return;
+      const midY = window.innerHeight * 0.48;
+      let activeStep = walkSteps[0];
+      let bestDist = Infinity;
+      for (const step of walkSteps) {
+        const rect = step.getBoundingClientRect();
+        if (rect.top <= midY && rect.bottom >= midY) {
+          activeStep = step;
+          bestDist = 0;
+          break;
+        }
+        const dist = Math.min(Math.abs(rect.top - midY), Math.abs(rect.bottom - midY));
+        if (dist < bestDist) {
+          bestDist = dist;
+          activeStep = step;
+        }
+      }
+      setActiveWalkStep(activeStep);
+    }
 
-      // If current section extends past the viewport in the scroll direction, let it scroll freely inside
-      if (dir > 0 && activeRect.bottom > vh + 18) return;
-      if (dir < 0 && activeRect.top < -18) return;
+    function finishJump() {
+      document.documentElement.classList.remove('is-jumping');
+      activeJumpId = null;
+      if (jumpClearTimer) {
+        clearTimeout(jumpClearTimer);
+        jumpClearTimer = null;
+      }
+      syncActiveDot();
+      syncActiveWalkStep();
+    }
 
-      const nextIdx = activeIdx + dir;
-      if (nextIdx < 0 || nextIdx >= sections.length) return;
+    function jumpToSection(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
 
-      event.preventDefault();
-      snapCooldownUntil = now + 700;
-      initScrollAnimations();
+      if (jumpClearTimer) clearTimeout(jumpClearTimer);
+      activeJumpId = targetId;
+      document.documentElement.classList.add('is-jumping');
+      target.classList.add('is-in');
+      target.querySelectorAll('.stamp').forEach((s) => s.classList.add('is-pop'));
+      setActiveDot(targetId);
 
-      const nextSection = sections[nextIdx];
-      let targetTop;
-      if (nextIdx === 0) {
-        targetTop = 0;
-      } else if (dir < 0 && nextSection.offsetHeight > vh) {
-        // When scrolling UP into a tall section, land at its bottom so you scroll upward through it naturally
-        targetTop = nextSection.getBoundingClientRect().bottom + window.scrollY - vh + 12;
-      } else {
-        targetTop = nextSection.getBoundingClientRect().top + window.scrollY - 12;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const rawTop = target.getBoundingClientRect().top + window.scrollY;
+      const expectedTop = Math.min(maxScroll, Math.max(0, Math.round(rawTop)));
+
+      window.scrollTo({
+        top: expectedTop,
+        behavior: isReducedMotion() ? 'auto' : 'smooth',
+      });
+
+      const onScrollEnd = () => {
+        window.removeEventListener('scrollend', onScrollEnd);
+        finishJump();
+      };
+      window.addEventListener('scrollend', onScrollEnd, { once: true });
+
+      const startedAt = performance.now();
+      const pollArrival = () => {
+        if (activeJumpId !== targetId) return;
+        const arrived = Math.abs(window.scrollY - expectedTop) <= 2;
+        const timedOut = performance.now() - startedAt > (isReducedMotion() ? 60 : 1800);
+        if (arrived || timedOut) {
+          window.removeEventListener('scrollend', onScrollEnd);
+          finishJump();
+          return;
+        }
+        jumpClearTimer = window.setTimeout(pollArrival, 120);
+      };
+      jumpClearTimer = window.setTimeout(pollArrival, isReducedMotion() ? 40 : 180);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        if (!href || href.length < 2) return;
+        const targetId = href.slice(1);
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        event.preventDefault();
+        jumpToSection(targetId);
+        if (history.replaceState) {
+          history.replaceState(null, '', href);
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      if (!isReducedMotion()) {
+        document.documentElement.classList.add('anim-ready');
       }
 
-      animateSectionEntrance(nextSection);
-      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-    },
-    { passive: false }
-  );
+      // Section reveal + sticky walkthrough + progress dots synced deterministically
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              entry.target.querySelectorAll('.stamp').forEach((s) => s.classList.add('is-pop'));
+            }
+          }
+        },
+        { threshold: [0.01, 0.12] }
+      );
+
+      for (const sec of sections) {
+        sectionObserver.observe(sec);
+      }
+
+      let scrollTicking = false;
+      const scheduleSync = () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          scrollTicking = false;
+          syncActiveDot();
+          syncActiveWalkStep();
+        });
+      };
+
+      window.addEventListener('scroll', scheduleSync, { passive: true });
+      window.addEventListener('resize', scheduleSync, { passive: true });
+      window.addEventListener('scrollend', scheduleSync, { passive: true });
+      syncActiveDot();
+      syncActiveWalkStep();
+    } else {
+      sections.forEach((sec) => sec.classList.add('is-in'));
+    }
+  }
+
+  let observersStarted = false;
+  function bootOnce() {
+    if (observersStarted) return;
+    observersStarted = true;
+    setupObservers();
+    window.addEventListener('scroll', startCycles, { once: true, passive: true });
+    setTimeout(startCycles, 3500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootOnce, { once: true });
+  } else {
+    bootOnce();
+  }
 
   window.addEventListener('beforeunload', () => {
     if (phaseTimer) clearInterval(phaseTimer);
