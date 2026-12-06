@@ -74,30 +74,40 @@
   </script>
 </head>
 <body id="top">
+  <div class="dot-grid-bg" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="container">
-    <header class="site-header">
-      <a class="brand" href="#top">
-        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="10" r="6" fill="#F47916"/>
-          <path d="M5 29c0-5.8 4.9-10.5 11-10.5S27 23.2 27 29v1H5v-1z" fill="#F47916"/>
-        </svg>
-        <span>Santanu</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#fixed">Fixed</a>
-        <a href="#story">Story</a>
-        <a href="#side">Side quests</a>
-        <a href="#writing">Writing</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <nav class="section-dots" aria-label="Section progress">
+    <a class="section-dot is-current" href="#hero" data-dot-target="hero" aria-label="Jump to Intro" title="Intro"></a>
+    <a class="section-dot" href="#fixed" data-dot-target="fixed" aria-label="Jump to Closed tickets" title="Closed tickets"></a>
+    <a class="section-dot" href="#story" data-dot-target="story" aria-label="Jump to How I got here" title="How I got here"></a>
+    <a class="section-dot" href="#side" data-dot-target="side" aria-label="Jump to Side quests" title="Side quests"></a>
+    <a class="section-dot" href="#writing" data-dot-target="writing" aria-label="Jump to Notes on Medium" title="Writing"></a>
+    <a class="section-dot" href="#contact" data-dot-target="contact" aria-label="Jump to Contact" title="Contact"></a>
+  </nav>
 
-    <main id="main">
-      <section class="hero snap-section" aria-labelledby="hero-heading">
+  <main id="main" class="page-main">
+    <section id="hero" class="hero snap-section is-in" aria-labelledby="hero-heading">
+      <div class="container hero-shell">
+        <header class="site-header">
+          <a class="brand" href="#hero">
+            <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="10" r="6" fill="#F47916"/>
+              <path d="M5 29c0-5.8 4.9-10.5 11-10.5S27 23.2 27 29v1H5v-1z" fill="#F47916"/>
+            </svg>
+            <span>Santanu</span>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a href="#fixed">Fixed</a>
+            <a href="#story">Story</a>
+            <a href="#side">Side quests</a>
+            <a href="#writing">Writing</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+
         <div class="hero-grid">
-          <div>
+          <div class="hero-copy">
             <div class="mono status-sticker">
               <span class="live-dot" aria-hidden="true"></span>
               <span>BENGALURU · OPEN TO WORK</span>
@@ -139,13 +149,15 @@
             <div class="mono workbench-foot">OPEN FOR FULL PROBLEMS · BENGALURU OR REMOTE</div>
           </aside>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="fixed" class="tickets-section snap-section" aria-labelledby="fixed-heading">
-        <div class="mono section-eyebrow" data-reveal>THE TICKET BOARD</div>
-        <h2 id="fixed-heading" class="section-title" data-reveal>Closed tickets</h2>
+    <section id="fixed" class="tickets-section snap-section" aria-labelledby="fixed-heading">
+      <div class="container">
+        <div class="mono section-eyebrow reveal-item" style="--i:0">THE TICKET BOARD</div>
+        <h2 id="fixed-heading" class="section-title reveal-item" style="--i:1">Closed tickets</h2>
 
-        <div id="ticket-spotlight" class="ticket-spotlight" aria-label="Interactive closed tickets board" data-reveal>
+        <div id="ticket-spotlight" class="ticket-spotlight reveal-item" style="--i:2" aria-label="Interactive closed tickets board">
           <div class="hero-board-head">
             <span id="hb-num" class="mono">TICKET #01</span>
             <span class="mono stamp">FIXED</span>
@@ -188,161 +200,182 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="story" class="story-section snap-section" aria-labelledby="story-heading">
-        <div class="mono section-eyebrow" data-reveal>WALKTHROUGH</div>
-        <h2 id="story-heading" class="section-title" data-reveal>How I got here</h2>
+    <section id="story" class="story-section snap-section" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-layout">
+          <aside class="story-aside reveal-item" style="--i:0">
+            <div class="mono section-eyebrow">WALKTHROUGH</div>
+            <h2 id="story-heading" class="section-title">How I got here</h2>
 
-        <div class="walkthrough">
-          <article class="walk-step" data-reveal>
-            <div class="walk-head">
-              <span class="mono walk-badge">STEP 01</span>
-              <span class="mono walk-date">2019 – 2024</span>
+            <div class="story-pin-card">
+              <div class="story-pin-meta">
+                <span id="story-active-badge" class="mono walk-badge">STEP 01 / 04</span>
+                <span id="story-active-date" class="mono walk-date">2019 – 2024</span>
+              </div>
+              <div id="story-active-title" class="story-pin-title">B.E. in Computer Science — T. John Institute of Technology, Bengaluru</div>
+              <div class="story-progress-track" aria-hidden="true">
+                <div id="story-progress-fill" class="story-progress-fill"></div>
+              </div>
             </div>
-            <h3 class="walk-title">B.E. in Computer Science — T. John Institute of Technology, Bengaluru</h3>
-            <p class="walk-text">Learned the core systems (data structures, DBMS, OS, networking, ML, cloud) and published an IRJET 2024 paper on an online blockchain voting system, presented to 300+ industry professionals.</p>
-          </article>
+          </aside>
 
-          <article class="walk-step" data-reveal>
-            <div class="walk-head">
-              <span class="mono walk-badge">STEP 02</span>
-              <span class="mono walk-date">OCT – NOV 2024</span>
-            </div>
-            <h3 class="walk-title">Data Science Internship — Multilingual Support Bot</h3>
-            <p class="walk-text">Built a customer-service chatbot in four languages (English, Spanish, French, German) with language detection, BERT intent classification, and a Streamlit monitoring dashboard.</p>
-          </article>
+          <div class="story-stream">
+            <div class="walkthrough">
+              <article class="walk-step is-active reveal-item" style="--i:1" data-step="0" data-step-badge="STEP 01 / 04" data-step-date="2019 – 2024" data-step-title="B.E. in Computer Science — T. John Institute of Technology, Bengaluru">
+                <div class="walk-head">
+                  <span class="mono walk-badge">STEP 01</span>
+                  <span class="mono walk-date">2019 – 2024</span>
+                </div>
+                <h3 class="walk-title">B.E. in Computer Science — T. John Institute of Technology, Bengaluru</h3>
+                <p class="walk-text">Learned the core systems (data structures, DBMS, OS, networking, ML, cloud) and published an IRJET 2024 paper on an online blockchain voting system, presented to 300+ industry professionals.</p>
+              </article>
 
-          <article class="walk-step" data-reveal>
-            <div class="walk-head">
-              <span class="mono walk-badge">STEP 03</span>
-              <span class="mono walk-date">JAN 2025 – NOW · NEARLY TWO YEARS</span>
-            </div>
-            <h3 class="walk-title">Techasoft Private Limited, Bengaluru — Picking up whatever was stuck</h3>
-            <ul class="walk-bullets">
-              <li><strong>Marketplace data quality &amp; MLS feeds:</strong> Traced QA count mismatches across MySQL, OpenSearch, the API, and source JSON feeds (1.4M+ property records, ~400K active) to faulty regex category filters; diagnosed slow queries and extended daily + 15-minute MLS syncs (open houses, agent-property mapping, Redis-cached likes), plus an OpenStreetMap map PoC.</li>
-              <li><strong>Product tracking from scratch:</strong> Defined a 100+ event taxonomy across Consumer Web, Consumer App, Agent Web, and Agent App (6 workflows); built an 8-step UUID agent registration funnel (found 60%+ KYC drop-off); recovered 2,351 historical events via Python + Mixpanel Import API; split QA vs production events and set up 6-channel UTM tracking.</li>
-              <li><strong>Pipelines, lead routing &amp; monitoring:</strong> Shipped an AWS Python FTP pipeline for 400K+ POS records across 4 restaurants (2x faster DOMO dashboards); built Redis round-robin lead routing (30–100+ leads/day, zero loss, cap of 5 per loan officer, auto connection requests); configured Grafana dashboards tracking p95/p99 API latency and error rates.</li>
-              <li><strong>Automation, AI &amp; factory floors:</strong> Commissioned AI vision inspection systems on factory floors (installation, camera ROI/exposure trials, operator and manager handover); built an n8n retail inventory workflow demo (multi-source ingestion, ML replenishment API, email approvals, Gemini-drafted reports) and presented self-hosted n8n internally; deployed a Docker website chatbot (cron content sync) on a VPS using Claude Code; ran a synthetic-data genome-report feasibility study.</li>
-            </ul>
-          </article>
+              <article class="walk-step reveal-item" style="--i:2" data-step="1" data-step-badge="STEP 02 / 04" data-step-date="OCT – NOV 2024" data-step-title="Data Science Internship — Multilingual Support Bot">
+                <div class="walk-head">
+                  <span class="mono walk-badge">STEP 02</span>
+                  <span class="mono walk-date">OCT – NOV 2024</span>
+                </div>
+                <h3 class="walk-title">Data Science Internship — Multilingual Support Bot</h3>
+                <p class="walk-text">Built a customer-service chatbot in four languages (English, Spanish, French, German) with language detection, BERT intent classification, and a Streamlit monitoring dashboard.</p>
+              </article>
 
-          <article class="walk-step" data-reveal>
-            <div class="walk-head">
-              <span class="mono walk-badge">STEP 04</span>
-              <span class="mono walk-date">ON MY OWN TIME</span>
+              <article class="walk-step reveal-item" style="--i:3" data-step="2" data-step-badge="STEP 03 / 04" data-step-date="JAN 2025 – NOW" data-step-title="Techasoft Private Limited, Bengaluru — Picking up whatever was stuck">
+                <div class="walk-head">
+                  <span class="mono walk-badge">STEP 03</span>
+                  <span class="mono walk-date">JAN 2025 – NOW · NEARLY TWO YEARS</span>
+                </div>
+                <h3 class="walk-title">Techasoft Private Limited, Bengaluru — Picking up whatever was stuck</h3>
+                <ul class="walk-bullets">
+                  <li><strong>Marketplace data quality &amp; MLS feeds:</strong> Traced QA count mismatches across MySQL, OpenSearch, the API, and source JSON feeds (1.4M+ property records, ~400K active) to faulty regex category filters; diagnosed slow queries and extended daily + 15-minute MLS syncs (open houses, agent-property mapping, Redis-cached likes), plus an OpenStreetMap map PoC.</li>
+                  <li><strong>Product tracking from scratch:</strong> Defined a 100+ event taxonomy across Consumer Web, Consumer App, Agent Web, and Agent App (6 workflows); built an 8-step UUID agent registration funnel (found 60%+ KYC drop-off); recovered 2,351 historical events via Python + Mixpanel Import API; split QA vs production events and set up 6-channel UTM tracking.</li>
+                  <li><strong>Pipelines, lead routing &amp; monitoring:</strong> Shipped an AWS Python FTP pipeline for 400K+ POS records across 4 restaurants (2x faster DOMO dashboards); built Redis round-robin lead routing (30–100+ leads/day, zero loss, cap of 5 per loan officer, auto connection requests); configured Grafana dashboards tracking p95/p99 API latency and error rates.</li>
+                  <li><strong>Automation, AI &amp; factory floors:</strong> Commissioned AI vision inspection systems on factory floors (installation, camera ROI/exposure trials, operator and manager handover); built an n8n retail inventory workflow demo (multi-source ingestion, ML replenishment API, email approvals, Gemini-drafted reports) and presented self-hosted n8n internally; deployed a Docker website chatbot (cron content sync) on a VPS using Claude Code; ran a synthetic-data genome-report feasibility study.</li>
+                </ul>
+              </article>
+
+              <article class="walk-step reveal-item" style="--i:4" data-step="3" data-step-badge="STEP 04 / 04" data-step-date="ON MY OWN TIME" data-step-title="Custom tools, storefronts, scrapers &amp; RAG apps">
+                <div class="walk-head">
+                  <span class="mono walk-badge">STEP 04</span>
+                  <span class="mono walk-date">ON MY OWN TIME</span>
+                </div>
+                <h3 class="walk-title">Custom tools, storefronts, scrapers &amp; RAG apps</h3>
+                <p class="walk-text">Building Cadence (Python orchestrator rotating coding-agent CLIs on usage limits, committing only passing checks) and Reader's Hub (Medusa, Next.js, Postgres, Valkey, Meilisearch in Docker — in progress); built Al Gafoor Store (personal/freelance D2C storefront with Claude Code), Blog Query Chatbot (LangChain, FAISS, Gemini RAG), SmartLock Market Entry (Flipkart SQLite scraper + report), and live web apps.</p>
+              </article>
             </div>
-            <h3 class="walk-title">Custom tools, storefronts, scrapers &amp; RAG apps</h3>
-            <p class="walk-text">Building Cadence (Python orchestrator rotating coding-agent CLIs on usage limits, committing only passing checks) and Reader's Hub (Medusa, Next.js, Postgres, Valkey, Meilisearch in Docker — in progress); built Al Gafoor Store (personal/freelance D2C storefront with Claude Code), Blog Query Chatbot (LangChain, FAISS, Gemini RAG), SmartLock Market Entry (Flipkart SQLite scraper + report), and live web apps.</p>
-          </article>
+
+            <p class="story-note reveal-item" style="--i:5">I use whatever a problem requires — Python, SQL, Mixpanel, AWS, Redis, Grafana, Docker, n8n for custom business problems, and Claude Code — to solve workflows end-to-end with technology.</p>
+
+            <div class="certs-block reveal-item" style="--i:6">
+              <div class="mono certs-label">CERTIFICATIONS</div>
+              <ul class="certs-grid">
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Product Analytics Micro-Certification (PAC)</div>
+                    <div class="cert-meta">Product School x Mixpanel</div>
+                  </div>
+                  <span class="mono cert-date">APR 2026</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Introduction to Generative AI</div>
+                    <div class="cert-meta">Google Cloud Skills Boost</div>
+                  </div>
+                  <span class="mono cert-date">SEP 2024</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Data Analysis with Python</div>
+                    <div class="cert-meta">freeCodeCamp</div>
+                  </div>
+                  <span class="mono cert-date">DEC 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Google Data Analytics Professional Certificate</div>
+                    <div class="cert-meta">Coursera</div>
+                  </div>
+                  <span class="mono cert-date">NOV 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Tata Group — Data Visualisation Job Simulation</div>
+                    <div class="cert-meta">Forage</div>
+                  </div>
+                  <span class="mono cert-date">DEC 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Accenture North America — Data Analytics &amp; Visualization</div>
+                    <div class="cert-meta">Forage</div>
+                  </div>
+                  <span class="mono cert-date">DEC 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Accenture Nordics — Developer Job Simulation</div>
+                    <div class="cert-meta">Forage</div>
+                  </div>
+                  <span class="mono cert-date">DEC 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Python Essentials 1 &amp; 2</div>
+                    <div class="cert-meta">Cisco</div>
+                  </div>
+                  <span class="mono cert-date">DEC 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Introduction to Data Science</div>
+                    <div class="cert-meta">Cisco</div>
+                  </div>
+                  <span class="mono cert-date">NOV 2023</span>
+                </li>
+                <li class="cert-item">
+                  <div>
+                    <div class="cert-name">Data Analytics Essentials</div>
+                    <div class="cert-meta">Cisco</div>
+                  </div>
+                  <span class="mono cert-date">OCT 2023</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <p class="story-note" data-reveal>I use whatever a problem requires — Python, SQL, Mixpanel, AWS, Redis, Grafana, Docker, n8n for custom business problems, and Claude Code — to solve workflows end-to-end with technology.</p>
-
-        <div class="certs-block" data-reveal>
-          <div class="mono certs-label">CERTIFICATIONS</div>
-          <ul class="certs-grid">
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Product Analytics Micro-Certification (PAC)</div>
-                <div class="cert-meta">Product School x Mixpanel</div>
-              </div>
-              <span class="mono cert-date">APR 2026</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Introduction to Generative AI</div>
-                <div class="cert-meta">Google Cloud Skills Boost</div>
-              </div>
-              <span class="mono cert-date">SEP 2024</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Data Analysis with Python</div>
-                <div class="cert-meta">freeCodeCamp</div>
-              </div>
-              <span class="mono cert-date">DEC 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Google Data Analytics Professional Certificate</div>
-                <div class="cert-meta">Coursera</div>
-              </div>
-              <span class="mono cert-date">NOV 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Tata Group — Data Visualisation Job Simulation</div>
-                <div class="cert-meta">Forage</div>
-              </div>
-              <span class="mono cert-date">DEC 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Accenture North America — Data Analytics &amp; Visualization</div>
-                <div class="cert-meta">Forage</div>
-              </div>
-              <span class="mono cert-date">DEC 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Accenture Nordics — Developer Job Simulation</div>
-                <div class="cert-meta">Forage</div>
-              </div>
-              <span class="mono cert-date">DEC 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Python Essentials 1 &amp; 2</div>
-                <div class="cert-meta">Cisco</div>
-              </div>
-              <span class="mono cert-date">DEC 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Introduction to Data Science</div>
-                <div class="cert-meta">Cisco</div>
-              </div>
-              <span class="mono cert-date">NOV 2023</span>
-            </li>
-            <li class="cert-item">
-              <div>
-                <div class="cert-name">Data Analytics Essentials</div>
-                <div class="cert-meta">Cisco</div>
-              </div>
-              <span class="mono cert-date">OCT 2023</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="side" class="quests-section snap-section" aria-labelledby="side-heading">
-        <div class="mono section-eyebrow" data-reveal>ON MY OWN TIME</div>
-        <h2 id="side-heading" class="section-title" data-reveal>Side quests</h2>
+    <section id="side" class="quests-section snap-section" aria-labelledby="side-heading">
+      <div class="container">
+        <div class="mono section-eyebrow reveal-item" style="--i:0">ON MY OWN TIME</div>
+        <h2 id="side-heading" class="section-title reveal-item" style="--i:1">Side quests</h2>
 
         <div class="quests-grid">
-          <article class="quest-card qrot-a" data-reveal>
+          <article class="quest-card qrot-a reveal-item" style="--i:2">
             <h3 class="quest-title">Al Gafoor Store</h3>
             <p class="quest-desc">A personal/freelance D2C storefront I built with Claude Code.</p>
           </article>
 
-          <article class="quest-card qrot-b" data-reveal>
+          <article class="quest-card qrot-b reveal-item" style="--i:3">
             <h3 class="quest-title">Reader's Hub</h3>
             <p class="quest-desc">An online bookstore I'm building. In progress — not live yet.</p>
           </article>
 
-          <article class="quest-card qrot-c" data-reveal>
+          <article class="quest-card qrot-c reveal-item" style="--i:4">
             <h3 class="quest-title"><a href="https://know-your-heart.onrender.com/" target="_blank" rel="noopener noreferrer">Know Your Heart ↗</a></h3>
             <p class="quest-desc">A small web app you can try for heart-risk checks.</p>
           </article>
 
-          <article class="quest-card qrot-d" data-reveal>
+          <article class="quest-card qrot-d reveal-item" style="--i:5">
             <h3 class="quest-title"><a href="https://mamaa-financial-performance.streamlit.app/" target="_blank" rel="noopener noreferrer">MAMAA Financials ↗</a></h3>
             <p class="quest-desc">A financial analysis app built in Streamlit.</p>
           </article>
         </div>
 
-        <div class="archive-bar" aria-label="Earlier live dashboards and apps" data-reveal>
+        <div class="archive-bar reveal-item" style="--i:6" aria-label="Earlier live dashboards and apps">
           <span class="mono archive-label">EARLIER LIVE LINKS</span>
           <div class="archive-links">
             <a href="https://halloween-candy-rankings.streamlit.app/" target="_blank" rel="noopener noreferrer">Halloween Candy (Streamlit) ↗</a>
@@ -351,50 +384,54 @@
             <a href="https://app.powerbi.com/view?r=eyJrIjoiMDRiZjRhZGYtOGM2NS00ZjU2LTk4ZTgtN2VkM2Q5MjVjYjI2IiwidCI6IjhlZjNlZTE1LWE2NTAtNDIzOS1hNjk3LTIxYzA4ZDAzMTU2YiJ9&pageName=ReportSection" target="_blank" rel="noopener noreferrer">Coffee Market Study (Power BI) ↗</a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="writing" class="writing-section snap-section" aria-labelledby="writing-heading">
-        <div class="mono section-eyebrow" data-reveal>WRITING ON MEDIUM</div>
-        <h2 id="writing-heading" class="section-title" data-reveal>Notes I wrote down</h2>
+    <section id="writing" class="writing-section snap-section" aria-labelledby="writing-heading">
+      <div class="container">
+        <div class="mono section-eyebrow reveal-item" style="--i:0">WRITING ON MEDIUM</div>
+        <h2 id="writing-heading" class="section-title reveal-item" style="--i:1">Notes I wrote down</h2>
 
         <ul class="writing-list">
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:2">
             <span class="mono writing-date">AUG 2026</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/the-same-skill-different-wires-f705a9dc6297" target="_blank" rel="noopener noreferrer">The Same Skill, Different Wires ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:3">
             <span class="mono writing-date">MAR 2025</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/mixpanel-and-product-analytics-unlocking-user-insights-for-growth-2270792d51c4" target="_blank" rel="noopener noreferrer">Mixpanel and Product Analytics: Unlocking User Insights for Growth ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:4">
             <span class="mono writing-date">MAR 2025</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/i-just-noticed-whatsapps-1-024-member-limit-and-it-s-the-same-reason-1-mb-1-024-kb-e4f1c40e596a" target="_blank" rel="noopener noreferrer">I Just Noticed WhatsApp's 1,024-Member Limit — And It's the Same Reason 1 MB = 1,024 KB ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:5">
             <span class="mono writing-date">JAN 2025</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/git-a-beginners-friendly-guide-with-a-story-e9132c7b1e36" target="_blank" rel="noopener noreferrer">Git: A Beginner's Friendly Guide with a Story ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:6">
             <span class="mono writing-date">DEC 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/cracking-the-smart-lock-market-a-data-driven-market-entry-strategy-669f79774699" target="_blank" rel="noopener noreferrer">Cracking the Smart Lock Market: A Data-Driven Market Entry Strategy ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:7">
             <span class="mono writing-date">OCT 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/halloween-candy-dashboard-a-data-driven-approach-to-trick-or-treat-perfection-6e1fbc2132ba" target="_blank" rel="noopener noreferrer">Halloween Candy Dashboard: A Data-Driven Approach to Trick-or-Treat Perfection ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:8">
             <span class="mono writing-date">OCT 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/know-your-heart-an-ai-driven-cardiovascular-risk-assessment-tool-7b03d5996e37" target="_blank" rel="noopener noreferrer">Know Your Heart: An AI-Driven Cardiovascular Risk Assessment Tool ↗</a>
           </li>
-          <li class="writing-row" data-reveal>
+          <li class="writing-row reveal-item" style="--i:9">
             <span class="mono writing-date">OCT 2024</span>
             <a class="writing-link" href="https://medium.com/@jhasantanu9/predicting-stock-prices-with-machine-learning-analyzing-mamaa-financial-performance-66abff1d3842" target="_blank" rel="noopener noreferrer">Predicting Stock Prices with Machine Learning: Analyzing MAMAA Financial Performance ↗</a>
           </li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <section id="contact" class="contact-wrap snap-section" aria-labelledby="contact-heading">
-        <div class="contact-section" data-reveal>
+    <section id="contact" class="contact-wrap snap-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-section reveal-item" style="--i:0">
           <div class="contact-grid">
             <div class="contact-copy">
               <h2 id="contact-heading" class="contact-title">Got a problem? Open a new ticket.</h2>
@@ -454,16 +491,16 @@
               </svg>
               <span>Santanu · Bengaluru, India</span>
             </div>
-            <a class="btn btn-box mono" href="#top">Back to top ↑</a>
+            <a class="btn btn-box mono" href="#hero">Back to top ↑</a>
           </div>
 
           <div class="footer-bottom">
             <span>© 2026 Santanu Jha</span>
           </div>
         </footer>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
 
   <script src="js/main.js" async></script>
 </body>
