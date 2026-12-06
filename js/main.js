@@ -38,15 +38,15 @@
         const msg = String(payload.message || '');
         statusEl.className = 'mono form-status is-err';
         if (/activat/i.test(msg)) {
-          statusEl.textContent = 'Form awaiting 1-click inbox activation on jhasantanu9@gmail.com — check email or message directly.';
+          statusEl.textContent = 'Form awaiting 1-click inbox activation on jhasantanu9@gmail.com. Check email or message directly.';
         } else {
-          statusEl.textContent = msg || 'Could not deliver right now — please email jhasantanu9@gmail.com directly.';
+          statusEl.textContent = msg || 'Could not deliver right now. Please email jhasantanu9@gmail.com directly.';
         }
       }
     } catch {
       if (statusEl) {
         statusEl.className = 'mono form-status is-err';
-        statusEl.textContent = 'Network error — please email jhasantanu9@gmail.com directly.';
+        statusEl.textContent = 'Network error. Please email jhasantanu9@gmail.com directly.';
       }
     } finally {
       if (submitBtn) submitBtn.disabled = false;
@@ -78,7 +78,7 @@
     {
       num: 'TICKET #05',
       problem: 'Leads were slipping through.',
-      fix: 'Set up Redis round-robin assignment for 30–100+ leads a day with zero loss, a cap of 5 per loan officer, and automatic connection requests.'
+      fix: 'Set up Redis round-robin assignment for 30 to 100+ leads a day with zero loss, a cap of 5 per loan officer, and automatic connection requests.'
     },
     {
       num: 'TICKET #06',
