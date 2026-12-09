@@ -3,6 +3,8 @@
 
   // 1. Ticket form: Netlify Forms (no third-party service). Falls back to the visitor's email app.
   const TO_EMAIL = 'jhasantanu9@gmail.com';
+  // Web3Forms public access key (safe to publish). When set, tickets go straight to the inbox.
+  const W3F_KEY = 'b315abd7-e1aa-4c81-b214-4aa5b92d8c11';
   function fallbackToEmail(data, statusEl) {
     const body = 'Name: ' + (data.get('name') || '') + '\nEmail: ' + (data.get('email') || '') + '\n\n' + (data.get('message') || '');
     const href = 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent('New portfolio ticket') + '&body=' + encodeURIComponent(body);
@@ -30,11 +32,23 @@
     }
 
     try {
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data).toString(),
-      });
+      let res;
+      if (W3F_KEY) {
+        const w3 = new URLSearchParams({
+          access_key: W3F_KEY,
+          subject: 'New portfolio ticket',
+          name: String(data.get('name') || ''),
+          email: String(data.get('email') || ''),
+          message: String(data.get('message') || ''),
+        });
+        res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: w3 });
+      } else {
+        res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data).toString(),
+        });
+      }
       if (res.ok) {
         form.reset();
         if (statusEl) {
