@@ -17,7 +17,11 @@ python3 -m http.server 4173 --bind 0.0.0.0
 
 Then open `http://localhost:4173/` on this machine, or `http://<your-lan-ip>:4173/` from a phone on the same Wi-Fi.
 
-## Remaining setup before/after merging
+## Deploy (Netlify, https://santanujha.netlify.app/)
 
-- `[RESUME PDF]` (resume PDF button link in `#contact`)
-- **Ticket form:** uses Netlify Forms. After the first production deploy, open Netlify > Forms > Form notifications and add an email notification to `jhasantanu9@gmail.com`. Submissions also appear in the Netlify Forms tab.
+Merging to `main` publishes production. Publish directory `.`, no build command (see `netlify.toml`).
+
+## After the first production deploy
+
+- **Ticket form:** uses Netlify Forms. In Netlify, open the site, then Forms. Confirm the form named `ticket` is listed (turn on form detection in Site configuration > Forms if it is not). Under Form notifications, add an email notification to `jhasantanu9@gmail.com`. Submissions also stay in the Forms tab.
+- Resume button: add a link in `#contact` when a current resume PDF is ready.
