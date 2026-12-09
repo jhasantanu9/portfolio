@@ -1,7 +1,18 @@
 (() => {
   const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Direct Email Ticket Form via FormSubmit AJAX (no scroll interference)
+  // 1. Ticket form: Netlify Forms (no third-party service). Falls back to the visitor's email app.
+  const TO_EMAIL = 'jhasantanu9@gmail.com';
+  function fallbackToEmail(data, statusEl) {
+    const body = 'Name: ' + (data.get('name') || '') + '\nEmail: ' + (data.get('email') || '') + '\n\n' + (data.get('message') || '');
+    const href = 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent('New portfolio ticket') + '&body=' + encodeURIComponent(body);
+    if (statusEl) {
+      statusEl.className = 'mono form-status is-err';
+      statusEl.textContent = 'Could not send from the page. Your email app should open with the ticket ready. If not, write to ' + TO_EMAIL + '.';
+    }
+    window.location.href = href;
+  }
+
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!form || form.id !== 'ticket-form') return;
@@ -9,7 +20,7 @@
     event.preventDefault();
     const statusEl = document.getElementById('form-status');
     const data = new FormData(form);
-    if (String(data.get('_honey') || '').trim() !== '') return;
+    if (String(data.get('bot-field') || '').trim() !== '') return;
 
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
@@ -19,35 +30,22 @@
     }
 
     try {
-      const res = await fetch(form.dataset.ajaxAction || form.getAttribute('action'), {
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
       });
-
-      const payload = await res.json().catch(() => ({}));
-      const ok = res.ok && payload.success !== 'false' && payload.success !== false;
-
-      if (ok) {
+      if (res.ok) {
         form.reset();
         if (statusEl) {
           statusEl.className = 'mono form-status is-ok';
-          statusEl.textContent = 'Ticket sent to jhasantanu9@gmail.com. I will reply soon.';
+          statusEl.textContent = 'Ticket sent. I will reply soon.';
         }
-      } else if (statusEl) {
-        const msg = String(payload.message || '');
-        statusEl.className = 'mono form-status is-err';
-        if (/activat/i.test(msg)) {
-          statusEl.textContent = 'Form awaiting 1-click inbox activation on jhasantanu9@gmail.com. Check email or message directly.';
-        } else {
-          statusEl.textContent = msg || 'Could not deliver right now. Please email jhasantanu9@gmail.com directly.';
-        }
+      } else {
+        fallbackToEmail(data, statusEl);
       }
     } catch {
-      if (statusEl) {
-        statusEl.className = 'mono form-status is-err';
-        statusEl.textContent = 'Network error. Please email jhasantanu9@gmail.com directly.';
-      }
+      fallbackToEmail(data, statusEl);
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
