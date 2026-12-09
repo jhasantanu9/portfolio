@@ -366,10 +366,14 @@
         event.preventDefault();
         jumpToSection(targetId);
         if (history.replaceState) {
-          history.replaceState(null, '', href);
+          history.replaceState(null, '', location.pathname + location.search);
         }
       });
     });
+
+    if (location.hash && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
 
     if ('IntersectionObserver' in window) {
       if (!isReducedMotion()) {
