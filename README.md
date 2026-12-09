@@ -1,34 +1,27 @@
-# Portfolio Website
+# Santanu | Portfolio
 
-Welcome to my personal portfolio website! This site is a showcase of my projects, skills, and experience as a BI/Analyst. It was built using only HTML and CSS, focusing on clean design and user-friendly navigation.
+A static ticket-board portfolio of problems closed across tracking, data pipelines, lead routing, automation, and production handovers.
 
-## About
+## Stack
 
-This portfolio website is designed to present my professional background, projects, and contact information in a visually appealing and easily navigable way. It serves as both an online resume and a platform for showcasing the work I am most proud of.
+- Plain semantic HTML (`index.html`)
+- Plain CSS (`css/style.css`) with self-hosted `.woff2` fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`) in `fonts/`
+- Vanilla progressive-enhancement JS (`js/main.js`) for the hero workbench animation, Closed Tickets spotlight board, scroll reveal animations, stamp pop (respects `prefers-reduced-motion`), and Netlify Forms ticket submission with an email-app fallback
+- Deployable directly on GitHub Pages (`.github/workflows/pages.yml`) or Netlify (`netlify.toml`) with zero build step
 
-## Features
+## Local preview
 
-- **Responsive Design:** The site is fully responsive, ensuring it looks great on both desktop and mobile devices.
-- **Project Showcase:** A dedicated section for displaying my key projects, with descriptions and links to the respective repositories or live demos.
-- **Skills Overview:** A comprehensive list of my technical skills, including proficiency levels.
-- **Downloadable Resume:** A link to download my resume in PDF format.
+```bash
+python3 -m http.server 4173 --bind 0.0.0.0
+```
 
-## Technologies Used
+Then open `http://localhost:4173/` on this machine, or `http://<your-lan-ip>:4173/` from a phone on the same Wi-Fi.
 
-- **HTML5:** Structure and content of the website.
-- **CSS3:** Styling and layout, including flexbox and grid for responsive design.
+## Deploy (Netlify, https://santanujha.netlify.app/)
 
-## Getting Started
+Merging to `main` publishes production. Publish directory `.`, no build command (see `netlify.toml`).
 
-### Prerequisites
+## After the first production deploy
 
-To view or edit the code for this portfolio, you will need:
-
-- A code editor like [VS Code](https://code.visualstudio.com/) or [Sublime Text](https://www.sublimetext.com/).
-- A web browser like [Google Chrome](https://www.google.com/chrome/) or [Mozilla Firefox](https://www.mozilla.org/firefox/).
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/portfolio-website.git
+- **Ticket form:** uses Netlify Forms. In Netlify, open the site, then Forms. Confirm the form named `ticket` is listed (turn on form detection in Site configuration > Forms if it is not). Under Form notifications, add an email notification to `jhasantanu9@gmail.com`. Submissions also stay in the Forms tab.
+- Resume button: add a link in `#contact` when a current resume PDF is ready.
